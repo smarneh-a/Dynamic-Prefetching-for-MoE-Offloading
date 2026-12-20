@@ -1,0 +1,386 @@
+{
+  "model": {
+    "id": "allenai/OLMoE-1B-7B-0924",
+    "revision": "6d84c48581ece794365f2b8e9cfb043c68ade9c5"
+  },
+  "length": 256,
+  "n_per_domain": 32,
+  "domains": {
+    "wikitext": {
+      "dataset": "Salesforce/wikitext",
+      "config": "wikitext-103-raw-v1",
+      "split": "test",
+      "dataset_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+      "sources": [
+        {
+          "token_offset": 0
+        },
+        {
+          "token_offset": 8932
+        },
+        {
+          "token_offset": 17864
+        },
+        {
+          "token_offset": 26796
+        },
+        {
+          "token_offset": 35728
+        },
+        {
+          "token_offset": 44660
+        },
+        {
+          "token_offset": 53592
+        },
+        {
+          "token_offset": 62524
+        },
+        {
+          "token_offset": 71456
+        },
+        {
+          "token_offset": 80388
+        },
+        {
+          "token_offset": 89320
+        },
+        {
+          "token_offset": 98252
+        },
+        {
+          "token_offset": 107184
+        },
+        {
+          "token_offset": 116116
+        },
+        {
+          "token_offset": 125048
+        },
+        {
+          "token_offset": 133980
+        },
+        {
+          "token_offset": 142912
+        },
+        {
+          "token_offset": 151844
+        },
+        {
+          "token_offset": 160776
+        },
+        {
+          "token_offset": 169708
+        },
+        {
+          "token_offset": 178640
+        },
+        {
+          "token_offset": 187572
+        },
+        {
+          "token_offset": 196504
+        },
+        {
+          "token_offset": 205436
+        },
+        {
+          "token_offset": 214368
+        },
+        {
+          "token_offset": 223300
+        },
+        {
+          "token_offset": 232232
+        },
+        {
+          "token_offset": 241164
+        },
+        {
+          "token_offset": 250096
+        },
+        {
+          "token_offset": 259028
+        },
+        {
+          "token_offset": 267960
+        },
+        {
+          "token_offset": 276892
+        }
+      ]
+    },
+    "fineweb": {
+      "dataset": "HuggingFaceFW/fineweb-edu",
+      "config": "sample-10BT",
+      "split": "train",
+      "dataset_revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+      "sources": [
+        {
+          "doc_id": "<urn:uuid:0d8a309d-25c5-405d-a08a-c11239f0d717>"
+        },
+        {
+          "doc_id": "<urn:uuid:316c7af5-14e1-4d0b-9576-753e17ef2cc5>"
+        },
+        {
+          "doc_id": "<urn:uuid:c337bcd8-6aa1-4f2d-8c48-b916442ebbee>"
+        },
+        {
+          "doc_id": "<urn:uuid:c0b175bb-65fb-420e-a881-a80b91d00ecd>"
+        },
+        {
+          "doc_id": "<urn:uuid:373cc951-d17e-4d57-b0f5-122effe3a054>"
+        },
+        {
+          "doc_id": "<urn:uuid:78cbe1bd-1849-4138-b59a-5521e93122a3>"
+        },
+        {
+          "doc_id": "<urn:uuid:a63f6870-f496-4355-adfd-f3296c1577e5>"
+        },
+        {
+          "doc_id": "<urn:uuid:0428aaca-1b84-4407-9b6f-93b230a692b3>"
+        },
+        {
+          "doc_id": "<urn:uuid:d55ba202-34fa-4fe6-b6ae-698c282eb244>"
+        },
+        {
+          "doc_id": "<urn:uuid:be22c535-4fcb-4d7e-9507-2ace71b51909>"
+        },
+        {
+          "doc_id": "<urn:uuid:672e69ee-fd10-42dc-8e01-f4fde95914a0>"
+        },
+        {
+          "doc_id": "<urn:uuid:c63d3de8-6d63-4687-b45d-41b137a97594>"
+        },
+        {
+          "doc_id": "<urn:uuid:c183066d-32a9-42eb-91b6-191fdb0980c2>"
+        },
+        {
+          "doc_id": "<urn:uuid:c2dcc337-4538-4bf9-8838-d2005b03e76d>"
+        },
+        {
+          "doc_id": "<urn:uuid:cc2f6ff5-32a8-4803-8794-bd3c0c07dc53>"
+        },
+        {
+          "doc_id": "<urn:uuid:c9bd6a3e-3426-45f4-8eec-ef2af2ae747f>"
+        },
+        {
+          "doc_id": "<urn:uuid:566c0f69-f932-4d46-abcd-00f058076cf6>"
+        },
+        {
+          "doc_id": "<urn:uuid:4fafe4c1-2dd0-49fd-8b1b-41d1829f7cdf>"
+        },
+        {
+          "doc_id": "<urn:uuid:5bf543a8-f7b4-40fe-ba47-2b49b4e5396f>"
+        },
+        {
+          "doc_id": "<urn:uuid:f8131c7f-1b2a-41bd-9eaa-951dad06e313>"
+        },
+        {
+          "doc_id": "<urn:uuid:0abbeab1-fafa-4389-9f7e-7573eb693c9e>"
+        },
+        {
+          "doc_id": "<urn:uuid:2db016d0-d509-4003-8288-668024b1c2bf>"
+        },
+        {
+          "doc_id": "<urn:uuid:cb5db99f-40e4-45b6-9b59-e96df82a88dc>"
+        },
+        {
+          "doc_id": "<urn:uuid:76a4c6bc-e63f-4d77-8492-c24be187795c>"
+        },
+        {
+          "doc_id": "<urn:uuid:dde9296d-febe-4cf0-8ed1-a0f99cdc6029>"
+        },
+        {
+          "doc_id": "<urn:uuid:b48891ec-4670-49b3-85a7-ec1a2ad95bf5>"
+        },
+        {
+          "doc_id": "<urn:uuid:775f924c-1e42-4c9d-96ef-70a47ee35ac0>"
+        },
+        {
+          "doc_id": "<urn:uuid:e7cb4707-ca52-448e-b78d-9bafd1458d65>"
+        },
+        {
+          "doc_id": "<urn:uuid:10459212-d96b-47fa-9ead-4447c5ba731f>"
+        },
+        {
+          "doc_id": "<urn:uuid:c4c19472-691a-44c6-a55b-21fbb183475b>"
+        },
+        {
+          "doc_id": "<urn:uuid:5a1087ae-92e7-46db-8ae2-20172a204f5d>"
+        },
+        {
+          "doc_id": "<urn:uuid:3bcc3f8d-efc9-4c16-87f0-df69d12c3b5a>"
+        }
+      ]
+    },
+    "code": {
+      "dataset": "codeparrot/codeparrot-clean-valid",
+      "config": null,
+      "split": "train",
+      "dataset_revision": "4db92d2ec0c1b4c41eeb439cfae16854511d9dcd",
+      "sources": [
+        {
+          "repo_name": "pansapiens/mytardis",
+          "path": "tardis/apps/mx_views/views.py",
+          "hash": -8726488663588781404
+        },
+        {
+          "repo_name": "twidi/pytyrant",
+          "path": "pytyrant.py",
+          "hash": -5985833604781467244
+        },
+        {
+          "repo_name": "HonzaKral/curator",
+          "path": "test_curator/integration/test_time_based.py",
+          "hash": -1606032251548790876
+        },
+        {
+          "repo_name": "chaubold/hytra",
+          "path": "tests/core/test_conflictingsegmentations.py",
+          "hash": -4230047409174636003
+        },
+        {
+          "repo_name": "makelove/OpenCV-Python-Tutorial",
+          "path": "ch21-\u8f6e\u5ed3Contours/21-findContour.py",
+          "hash": -2430169206289489120
+        },
+        {
+          "repo_name": "llllllllll/codetransformer",
+          "path": "codetransformer/tests/test_code.py",
+          "hash": -3448919409673294902
+        },
+        {
+          "repo_name": "Azure/azure-sdk-for-python",
+          "path": "sdk/resources/azure-mgmt-resource/azure/mgmt/resource/locks/v2015_01_01/models/_management_lock_client_enums.py",
+          "hash": 8379623869956418503
+        },
+        {
+          "repo_name": "jvs/sourcer",
+          "path": "tests/test_salesforce.py",
+          "hash": -7452110781552088148
+        },
+        {
+          "repo_name": "lsaffre/timtools",
+          "path": "timtools/sdoc/feeders.py",
+          "hash": 5341080861915416764
+        },
+        {
+          "repo_name": "souravbadami/zulip",
+          "path": "zerver/views/home.py",
+          "hash": -2616524014721911645
+        },
+        {
+          "repo_name": "ZeitOnline/zeit.newsletter",
+          "path": "src/zeit/newsletter/browser/edit.py",
+          "hash": -2014002219757949260
+        },
+        {
+          "repo_name": "vadyur/script.media.aggregator",
+          "path": "anidub.py",
+          "hash": 2000693373387839220
+        },
+        {
+          "repo_name": "robdobsn/AmazonEchoShopping",
+          "path": "WaitroseService/WaitroseScraper.py",
+          "hash": -783531863977082537
+        },
+        {
+          "repo_name": "kidscancode/gamedev",
+          "path": "pygame template.py",
+          "hash": 3454655415024161001
+        },
+        {
+          "repo_name": "JacobFischer/Joueur.py",
+          "path": "games/anarchy/forecast.py",
+          "hash": 66524175843730737
+        },
+        {
+          "repo_name": "hhucn/git-vote",
+          "path": "git-vote/__main__.py",
+          "hash": 2600720082252724022
+        },
+        {
+          "repo_name": "DigitalCampus/django-nurhi-oppia",
+          "path": "oppia/tests/av/test_permissions.py",
+          "hash": -4483428020845946160
+        },
+        {
+          "repo_name": "kerimlcr/ab2017-dpyo",
+          "path": "ornek/lollypop/lollypop-0.9.229/src/web.py",
+          "hash": 2696436820573914990
+        },
+        {
+          "repo_name": "pybel/pybel",
+          "path": "src/pybel/io/nodelink.py",
+          "hash": 2647336991651230517
+        },
+        {
+          "repo_name": "seecr/meresco-examples",
+          "path": "meresco/__init__.py",
+          "hash": -214853663805945671
+        },
+        {
+          "repo_name": "Mozu/mozu-python-sdk",
+          "path": "mozurestsdk/platform/tenantextensions.py",
+          "hash": -7380671656172496738
+        },
+        {
+          "repo_name": "nigelb/SerialGrabber",
+          "path": "examples/MQTT/SerialGrabber_Settings.py",
+          "hash": 1560382958900706148
+        },
+        {
+          "repo_name": "lqmanh/daethon",
+          "path": "test_daethon.py",
+          "hash": -3047666419461129759
+        },
+        {
+          "repo_name": "msteinhoff/foption-bot",
+          "path": "src/python/core/messages.py",
+          "hash": 6695913913734352832
+        },
+        {
+          "repo_name": "logicabrity/aeon",
+          "path": "test/test_measurement.py",
+          "hash": -1662716423659155913
+        },
+        {
+          "repo_name": "maas/maas",
+          "path": "src/maasserver/middleware.py",
+          "hash": -8170894622841870059
+        },
+        {
+          "repo_name": "ivanamihalek/tcga",
+          "path": "icgc/60_nextgen_production/65_reactome_tree.py",
+          "hash": -438034926294668701
+        },
+        {
+          "repo_name": "soccermetrics/marcotti-mls",
+          "path": "marcottimls/models/financial.py",
+          "hash": -645660621350676724
+        },
+        {
+          "repo_name": "koepferl/FluxCompensator",
+          "path": "fluxcompensator/cube.py",
+          "hash": -1980972553126056874
+        },
+        {
+          "repo_name": "manimaul/MX-Cart",
+          "path": "buildLin.py",
+          "hash": 551775681851644607
+        },
+        {
+          "repo_name": "jumoconnect/openjumo",
+          "path": "jumodjango/cust_admin/templatetags/ext_admin_list.py",
+          "hash": -7825369702562515511
+        },
+        {
+          "repo_name": "vhernandez/jwsProcessor",
+          "path": "src/jwsprocessor/fc_calculator.py",
+          "hash": 4273316415626022606
+        }
+      ]
+    }
+  }
+}

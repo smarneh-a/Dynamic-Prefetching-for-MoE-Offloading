@@ -1,0 +1,35 @@
+code: scripts/prompt_stats.py 211d7dd3715c9d80, scripts/simulate_cache.py 8202c5a1dd1d9fd9, src/moe_offload/simulate.py b45a783106d07f56
+b1 interleave: rebuilt == job B trace: routing True, predictor scores True, domains and batches True
+b1 blocked: rebuilt == job B trace: routing True, predictor scores True, domains and batches True
+b1 LRU 16 per-step misses, rebuilt trace vs GPU CSV offload_float16_b1_interleave_lru_s16_pf0.csv: 2048/2048 steps equal
+
+b4: token-layer top-8 sets equal 0.9902 (321 of 32768 differ; per layer [1, 5, 7, 12, 20, 20, 24, 29, 24, 23, 29, 19, 19, 29, 30, 30]); experts needed per (step, layer) equal 7908/8192; predictor scores max abs diff 0.0175, mean 2e-05
+config                     miss real  rebuilt     diff  pf real  rebuilt induced real  rebuilt
+lru s8                        0.8227   0.8227  +0.0001        0        0            0        0
+lru s16                       0.6478   0.6480  +0.0001        0        0            0        0
+lru s32                       0.3369   0.3369  -0.0000        0        0            0        0
+lfu s16                       0.6478   0.6480  +0.0002        0        0            0        0
+lfu s32                       0.3178   0.3177  -0.0000        0        0            0        0
+belady s16                    0.6474   0.6476  +0.0002        0        0            0        0
+belady s32                    0.2472   0.2472  +0.0001        0        0            0        0
+lru s16 top-4                 0.6097   0.6097  -0.0000    20187    20181        10595    10553
+lru s16 top-8                 0.5574   0.5575  +0.0000    41037    41049        19045    19057
+lru s16 top-8 gate 0.03       0.6227   0.6226  -0.0001    12202    12200         6157     6137
+lru s16 top-8 gate 0.04       0.6369   0.6369  +0.0000     5496     5515         2901     2911
+lru s16 oracle-8              0.5470   0.5471  +0.0000    43414    43427        20853    20882
+
+b8: token-layer top-8 sets equal 0.9889 (364 of 32768 differ; per layer [1, 4, 6, 10, 16, 20, 21, 24, 27, 30, 36, 29, 19, 38, 43, 40]); experts needed per (step, layer) equal 3868/4096; predictor scores max abs diff 0.0206, mean 2.2e-05
+config                     miss real  rebuilt     diff  pf real  rebuilt induced real  rebuilt
+lru s8                        0.8530   0.8529  -0.0000        0        0            0        0
+lru s16                       0.7079   0.7079  -0.0000        0        0            0        0
+lru s32                       0.4115   0.4115  -0.0000        0        0            0        0
+lfu s16                       0.7079   0.7079  -0.0001        0        0            0        0
+lfu s32                       0.4114   0.4113  -0.0001        0        0            0        0
+belady s16                    0.7078   0.7078  -0.0000        0        0            0        0
+belady s32                    0.4109   0.4108  -0.0000        0        0            0        0
+lru s16 top-4                 0.6897   0.6895  -0.0002    11240    11220         7628     7579
+lru s16 top-8                 0.6668   0.6667  -0.0001    22915    22926        14935    14925
+lru s16 top-8 gate 0.03       0.7023   0.7023  -0.0001     3361     3356         2229     2208
+lru s16 top-8 gate 0.04       0.7061   0.7061  +0.0000     1089     1085          712      703
+lru s16 oracle-8              0.6625   0.6623  -0.0002    24403    24385        16217    16212
+wrote results\analysis\batch_rebuild_check.csv

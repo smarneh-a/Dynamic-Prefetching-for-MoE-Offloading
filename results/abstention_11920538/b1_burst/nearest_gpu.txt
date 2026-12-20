@@ -1,0 +1,3 @@
+visible 1 (GPU1): PIX
+visible 2 (GPU2): PIX
+visible 3 (GPU3): PIX

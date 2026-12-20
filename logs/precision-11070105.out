@@ -1,0 +1,54 @@
+node: gpu-11-3  job: 11070105  CUDA_VISIBLE_DEVICES: 0
+venv:    ../venvs/cosc738-offload
+HF_HOME: ../hf_cache
+wrote results/hardware_precision_11070105.json
+GPU: Tesla V100-PCIE-32GB  torch 2.6.0+cu124  attn=sdpa
+== float32 (reference)
+== float16
+== bfloat16
+wrote results/precision_check_11070105.json
+
+--- wikitext ---
+metric                                   float32       float16      bfloat16
+perplexity                                 12.06         12.06         12.08
+tokens_per_second                          155.6           149         150.7
+max_activation                             74.95         74.88            75
+activation_nonfinite                           0             0             0
+repeat_bit_identical                        True          True          True
+argmax_agree                                   -        0.9939        0.9791
+kl_mean                                        -     0.0003624      0.001518
+routing_set_match                              -        0.9841        0.9443
+routing_top1_match                             -        0.9963        0.9864
+router_margin_median_all                       -       0.06229       0.06229
+router_margin_median_at_mismatch               -       0.00385        0.0067
+
+--- fineweb ---
+metric                                   float32       float16      bfloat16
+perplexity                                 8.809         8.808          8.81
+tokens_per_second                          154.3           148         150.5
+max_activation                             83.32         83.25          82.5
+activation_nonfinite                           0             0             0
+repeat_bit_identical                        True          True          True
+argmax_agree                                   -         0.995        0.9815
+kl_mean                                        -     0.0002345      0.001207
+routing_set_match                              -         0.986        0.9461
+routing_top1_match                             -        0.9968        0.9865
+router_margin_median_all                       -       0.06094       0.06094
+router_margin_median_at_mismatch               -       0.00321       0.00604
+
+fp16 acceptable: True  ->  use float16
+{
+  "wikitext": {
+    "no_nonfinite": true,
+    "activation_headroom": true,
+    "perplexity": true,
+    "argmax_agree": true
+  },
+  "fineweb": {
+    "no_nonfinite": true,
+    "activation_headroom": true,
+    "perplexity": true,
+    "argmax_agree": true
+  }
+}
+precision check finished

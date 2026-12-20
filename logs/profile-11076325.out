@@ -1,0 +1,93 @@
+node: gpu-11-2  job: 11076325  CUDA_VISIBLE_DEVICES: 3
+venv:    ../venvs/cosc738-offload
+HF_HOME: ../hf_cache
+per-op overhead: {'launch_us': 7.9, 'launch_plus_run_us': 8.0, 'add_then_item_us': 30.6, 'linear_1x2048_enqueue_us': 211.5}
+{
+ "torch_threads_default": 8,
+ "os_cpu_count": 52,
+ "slurm_cpus_per_task": "8",
+ "torch": "2.6.0+cu124",
+ "python": "Python 3.13.0 (main, Oct 10 2024, 15:06:37) [GCC 9.4.0]",
+ "cpus_usable": 8,
+ "gpu": "Tesla V100-PCIE-32GB",
+ "nvidia_smi_gpu": "index, clocks.current.sm [MHz], clocks.max.sm [MHz], utilization.gpu [%], power.draw [W], pstate\n0, 1380 MHz, 1380 MHz, 82 %, 50.33 W, P0\n1, 135 MHz, 1380 MHz, 0 %, 24.86 W, P0\n2, 1380 MHz, 1380 MHz, 92 %, 224.11 W, P0\n3, 135 MHz, 1380 MHz, 0 %, 27.50 W, P0",
+ "nvidia_smi_apps": "pid, used_gpu_memory [MiB]\n2325679, 1834 MiB\n1249697, 13036 MiB",
+ "lscpu": "CPU(s):              52\nThread(s) per core:  1\nNUMA node(s):        2\nModel name:          Intel(R) Xeon(R) Gold 6230R CPU @ 2.10GHz\nCPU MHz:             2999.993\nCPU max MHz:         4000.0000\nCPU min MHz:         1000.0000\nNUMA node0 CPU(s):   0-25\nNUMA node1 CPU(s):   26-51",
+ "load": "4.49 4.01 3.79 3/1586 2855264"
+}
+== resident model
+  resident               det=True  threads=  8  median   286.8 ms  (min 284.8, max 294.5)
+  resident               det=False threads=  8  median   246.6 ms  (min 245.2, max 251.8)
+  resident               wall  1159.1 ms/step (profiled)  GPU kernels 1028.9 ms  copies    1.7 ms  busy 89%  aten ops/step 76383  regions(ms) {'self_attn': 0.0, 'mlp': 0.0}
+                                            region::mlp        19.24%     492.975ms        91.73%        2.351s      29.383ms       0.000us         0.00%     142.592ms       1.782ms            80  
+                                               aten::mm        15.32%     392.705ms        16.24%     416.060ms      26.391us      29.395ms        18.01%      29.405ms       1.865us         15765  
+                                       cudaLaunchKernel        11.79%     302.108ms        11.79%     302.108ms       5.812us       0.000us         0.00%       0.000us       0.000us         51980  
+                                          aten::nonzero         7.01%     179.556ms        24.31%     622.903ms     121.661us      44.862ms        27.48%      64.790ms      12.654us          5120  
+                                              aten::mul         6.26%     160.369ms         7.06%     180.795ms       8.425us       9.460ms         5.80%       9.460ms       0.441us         21460  
+                                            aten::index         4.94%     126.555ms         6.22%     159.362ms      15.563us       8.150ms         4.99%       8.150ms       0.796us         10240  
+                                            aten::empty         2.62%      67.226ms         7.39%     189.260ms      18.739us       0.000us         0.00%      13.100ms       1.297us         10100  
+                                            aten::fill_         2.39%      61.188ms         5.60%     143.569ms      11.677us      16.354ms        10.02%      16.354ms       1.330us         12295  
+                                 aten::_index_put_impl_         2.27%      58.073ms        11.40%     292.089ms      57.049us       8.126ms         4.98%      36.845ms       7.196us          5120  
+                                            aten::copy_         1.90%      48.677ms         3.15%      80.739ms      13.766us      13.160ms         8.06%      13.160ms       2.244us          5865  
+                                        aten::remainder         1.69%      43.309ms         1.83%      46.853ms       9.151us       1.567ms         0.96%       1.567ms       0.306us          5120  
+                                        cudaMemcpyAsync         1.63%      41.692ms         1.63%      41.692ms       8.143us       0.000us         0.00%       0.000us       0.000us          5120  
+                                  cudaStreamSynchronize         1.59%      40.783ms         1.59%      40.783ms       7.965us       0.000us         0.00%       0.000us       0.000us          5120  
+                                       aten::index_add_         1.41%      36.164ms        15.19%     389.178ms      76.011us       0.000us         0.00%      38.085ms       7.438us          5120  
+                                             aten::silu         1.35%      34.707ms         1.52%      38.823ms       7.583us       1.641ms         1.01%       1.641ms       0.320us          5120  
+                                                aten::t         1.35%      34.649ms         2.87%      73.475ms       3.518us       0.000us         0.00%       0.000us       0.000us         20885  
+                                           aten::linear         1.30%      33.247ms        20.74%     531.450ms      33.711us       0.000us         0.00%      29.405ms       1.865us         15765  
+                                      region::self_attn         1.22%      31.381ms         5.44%     139.288ms       1.741ms       0.000us         0.00%      14.402ms     180.025us            80  
+                                       aten::as_strided         1.21%      30.899ms         1.21%      30.899ms       0.520us       0.000us         0.00%       0.000us       0.000us         59445  
+                                            decode_step         1.10%      28.230ms        99.99%        2.562s     512.490ms       0.000us         0.00%     163.350ms      32.670ms             5  
+                                        
+== offload engine
+  engine_s64             det=True  threads=  8  median   150.3 ms  (min 149.3, max 156.2)
+  engine_s64             det=False threads=  8  median   122.6 ms  (min 121.8, max 128.1)
+  engine_s64             wall   389.7 ms/step (profiled)  GPU kernels  421.0 ms  copies   25.1 ms  busy 108%  aten ops/step 18054  regions(ms) {'self_attn': 0.0, 'mlp': 0.0}
+                                               aten::mm        33.09%     329.790ms        35.45%     353.329ms     151.969us      29.965ms        14.06%      29.965ms      12.888us          2325  
+                                       cudaLaunchKernel        14.21%     141.595ms        14.21%     141.595ms       5.518us       0.000us         0.00%       0.000us       0.000us         25660  
+                                            region::mlp        13.79%     137.396ms        80.37%     800.899ms      10.011ms       0.000us         0.00%     194.032ms       2.425ms            80  
+                                              aten::mul         4.14%      41.259ms         6.25%      62.250ms      17.585us       8.689ms         4.08%       8.689ms       2.455us          3540  
+                                      region::self_attn         2.95%      29.375ms        13.84%     137.972ms       1.725ms       0.000us         0.00%      13.221ms     165.268us            80  
+                                            aten::fill_         2.58%      25.727ms         5.32%      53.036ms       8.018us       7.477ms         3.51%       7.477ms       1.130us          6615  
+                                            aten::empty         2.56%      25.531ms         6.19%      61.690ms      13.015us       0.000us         0.00%       5.095ms       1.075us          4740  
+                                 aten::_index_put_impl_         2.36%      23.507ms        17.92%     178.581ms     279.033us       4.408ms         2.07%      24.768ms      38.700us           640  
+                                            decode_step         2.14%      21.343ms        99.98%     996.395ms     199.279ms       0.000us         0.00%     213.154ms      42.631ms             5  
+                                            aten::index         2.05%      20.467ms         3.34%      33.240ms      25.969us       6.301ms         2.96%       6.306ms       4.927us          1280  
+                                           aten::select         1.10%      10.945ms         1.31%      13.068ms       2.676us       0.000us         0.00%       0.000us       0.000us          4884  
+                                       aten::as_strided         1.07%      10.704ms         1.07%      10.704ms       0.539us       0.000us         0.00%       0.000us       0.000us         19849  
+                                             aten::silu         0.79%       7.865ms         1.20%      11.947ms      18.666us       1.870ms         0.88%       1.870ms       2.922us           640  
+                                              aten::max         0.77%       7.698ms         2.30%      22.953ms      31.879us       2.504ms         1.17%       3.459ms       4.804us           720  
+                                            aten::copy_         0.73%       7.318ms         1.55%      15.470ms      14.154us     127.684ms        59.90%     127.684ms     116.820us          1093  
+                                              aten::add         0.72%       7.222ms         1.13%      11.212ms      17.383us       1.125ms         0.53%       1.125ms       1.744us           645  
+                                        aten::remainder         0.71%       7.090ms         1.05%      10.466ms      16.354us       1.555ms         0.73%       1.555ms       2.430us           640  
+                                              aten::min         0.68%       6.809ms         2.10%      20.942ms      29.087us       2.497ms         1.17%       3.460ms       4.805us           720  
+                                               aten::lt         0.66%       6.584ms         0.98%       9.814ms      15.334us       1.141ms         0.54%       1.141ms       1.782us           640  
+                                    aten::empty_strided         0.63%       6.315ms         1.55%      15.403ms      17.019us       0.000us         0.00%       1.108ms       1.224us           905  
+                                        
+  engine_s8              det=True  threads=  8  median   156.8 ms  (min 153.2, max 164.0)
+  engine_s8              det=False threads=  8  median   131.7 ms  (min 124.5, max 141.5)
+  engine_s8              wall   421.5 ms/step (profiled)  GPU kernels  494.1 ms  copies   79.7 ms  busy 117%  aten ops/step 18392  regions(ms) {'self_attn': 0.0, 'mlp': 0.0}
+                                               aten::mm        32.14%     334.029ms        34.45%     358.044ms     153.998us      35.542ms         7.16%      35.552ms      15.291us          2325  
+                                            region::mlp        14.67%     152.498ms        80.58%     837.441ms      10.468ms       0.000us         0.00%     476.963ms       5.962ms            80  
+                                       cudaLaunchKernel        13.92%     144.676ms        13.92%     144.676ms       5.638us       0.000us         0.00%       0.000us       0.000us         25660  
+                                              aten::mul         4.11%      42.752ms         6.26%      65.078ms      18.384us      10.731ms         2.16%      10.731ms       3.031us          3540  
+                                      region::self_attn         2.90%      30.113ms        13.64%     141.735ms       1.772ms       0.000us         0.00%      13.236ms     165.452us            80  
+                                            aten::empty         2.61%      27.166ms         6.14%      63.809ms      13.462us       0.000us         0.00%       5.064ms       1.068us          4740  
+                                            aten::fill_         2.49%      25.906ms         5.16%      53.656ms       8.111us       7.442ms         1.50%       7.444ms       1.125us          6615  
+                                 aten::_index_put_impl_         2.40%      24.970ms        17.54%     182.264ms     284.787us       4.411ms         0.89%      24.740ms      38.657us           640  
+                                            decode_step         2.20%      22.910ms        99.98%        1.039s     207.814ms       0.000us         0.00%     496.119ms      99.224ms             5  
+                                            aten::index         2.02%      20.968ms         3.32%      34.516ms      26.965us       7.525ms         1.52%       7.525ms       5.879us          1280  
+                                           aten::select         1.25%      12.956ms         1.50%      15.566ms       2.776us       0.000us         0.00%       0.000us       0.000us          5607  
+                                       aten::as_strided         1.13%      11.772ms         1.13%      11.772ms       0.572us       0.000us         0.00%       0.000us       0.000us         20572  
+                                             aten::silu         0.90%       9.306ms         1.29%      13.403ms      20.942us       3.045ms         0.61%       3.045ms       4.757us           640  
+                                            aten::copy_         0.84%       8.762ms         1.78%      18.522ms      13.885us     400.627ms        80.76%     400.627ms     300.320us          1334  
+                                              aten::max         0.75%       7.803ms         2.24%      23.304ms      32.367us       2.502ms         0.50%       3.449ms       4.790us           720  
+                                              aten::min         0.71%       7.392ms         2.11%      21.880ms      30.388us       2.495ms         0.50%       3.453ms       4.796us           720  
+                                              aten::add         0.70%       7.315ms         1.10%      11.382ms      17.647us       1.131ms         0.23%       1.131ms       1.753us           645  
+                                        aten::remainder         0.69%       7.186ms         1.01%      10.460ms      16.344us       1.559ms         0.31%       1.559ms       2.436us           640  
+                                               aten::lt         0.64%       6.623ms         0.95%       9.833ms      15.364us       1.143ms         0.23%       1.143ms       1.786us           640  
+                                    aten::empty_strided         0.61%       6.361ms         1.50%      15.555ms      17.188us       0.000us         0.00%       1.117ms       1.235us           905  
+                                        
+wrote results/profile_11076325/profile.json, ops_*.txt, trace_*.json
+profiling finished

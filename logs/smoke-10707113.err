@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import torch; assert torch.cuda.is_available(), 'CUDA not visible'; print('CUDA OK:', torch.cuda.get_device_name(0), 'torch', torch.__version__)
+    ^^^^^^^^^^^^
+  File "../venvs/course_project/lib/python3.13/site-packages/torch/__init__.py", line 14, in <module>
+    import ctypes
+  File "/apps/ku/gcc-9_4/python/3.13.0/lib/python3.13/ctypes/__init__.py", line 8, in <module>
+    from _ctypes import Union, Structure, Array
+ImportError: libffi.so.8: cannot open shared object file: No such file or directory

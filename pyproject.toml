@@ -1,0 +1,16 @@
+[project]
+name = "moe-offload"
+version = "0.1.0"
+description = "Expert prefetching across CPU and GPU memory (COSC 738, Project 03)"
+requires-python = ">=3.10"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

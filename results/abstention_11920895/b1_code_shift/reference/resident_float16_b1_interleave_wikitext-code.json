@@ -1,0 +1,59 @@
+{
+  "name": "resident_float16_b1_interleave_wikitext-code",
+  "config": {
+    "mode": "resident",
+    "dtype": "float16",
+    "attn": "sdpa",
+    "seed": 0,
+    "workload": {
+      "batch_size": 1,
+      "n_prompts": 8,
+      "n_tokens": 128,
+      "order": "interleave",
+      "domains": [
+        "wikitext",
+        "code"
+      ]
+    },
+    "offload": null,
+    "deterministic": true
+  },
+  "summary": {
+    "steps": 2048,
+    "latency_ms_mean": 288.36016033164924,
+    "latency_ms_p50": 284.2077501118183,
+    "latency_ms_p95": 358.8439455255866,
+    "latency_ms_p99": 360.70088390260935,
+    "total_s": 590.5616083592176
+  },
+  "env": {
+    "torch": "2.6.0+cu124",
+    "transformers": "4.57.6",
+    "python": "3.13.0",
+    "host": "gpu-10-4",
+    "slurm_job": "11920895",
+    "slurm_array_task": "2",
+    "cuda_visible_devices": "0,1",
+    "code": {
+      "hash": "91e4a76c2518ca60",
+      "files": {
+        "src/moe_offload/__init__.py": "2d893cd7f86ab305",
+        "src/moe_offload/config.py": "8bbdd81f507a64aa",
+        "src/moe_offload/offload.py": "ad4b18896e077fa2",
+        "src/moe_offload/runner.py": "f666cd23825b5691",
+        "src/moe_offload/simulate.py": "76876facf5fb23b9",
+        "scripts/run_offload.py": "eae5bba64c58c9c9"
+      },
+      "git": null,
+      "git_dirty": null
+    },
+    "gpu": "Tesla V100-PCIE-32GB",
+    "gpu_mem_gb": 31.7,
+    "cuda": "12.4",
+    "model": "allenai/OLMoE-1B-7B-0924",
+    "revision": "6d84c48581ece794365f2b8e9cfb043c68ade9c5"
+  },
+  "reference": null,
+  "trace_predictions": true,
+  "gpu_peak_mem_gb": 12.93641710281372
+}

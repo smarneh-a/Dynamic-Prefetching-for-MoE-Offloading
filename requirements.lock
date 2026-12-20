@@ -1,0 +1,20 @@
+# Pinned versions for the HPC smoke test (Python 3.13, Linux x86_64, cuda/12.6).
+# PyTorch 2.6.0 pulls in its CUDA libraries automatically; those exact versions
+# are recorded in results/freeze_<jobid>.txt after each run and added here then.
+torch==2.6.0
+iniconfig==2.3.1
+numpy==2.5.4
+packaging==26.3
+pluggy==1.7.0
+Pygments==2.21.0
+pytest==9.2.0
+# Hugging Face stack (Phase 1). transformers 4.57.x is the last 4.x line; in it, each
+# OLMoE expert is a separate nn.Linear module, which the offload engine swaps per expert.
+# transformers 5.x fuses experts into one tensor. accelerate is installed after torch
+# (see scripts/setup_env.slurm) so it cannot pull in a different torch version.
+accelerate==1.16.0
+datasets==4.8.5
+huggingface-hub==0.36.2
+safetensors==0.7.0
+tokenizers==0.22.2
+transformers==4.57.6

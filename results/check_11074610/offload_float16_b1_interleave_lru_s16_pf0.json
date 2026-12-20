@@ -1,0 +1,65 @@
+{
+  "name": "offload_float16_b1_interleave_lru_s16_pf0",
+  "config": {
+    "mode": "offload",
+    "dtype": "float16",
+    "attn": "sdpa",
+    "seed": 0,
+    "workload": {
+      "batch_size": 1,
+      "n_prompts": 4,
+      "n_tokens": 64,
+      "order": "interleave"
+    },
+    "offload": {
+      "slots_per_layer": 16,
+      "policy": "lru",
+      "prefetch_budget": 0,
+      "prefetch_topk": 8,
+      "prefetch_min_score": 0.0
+    }
+  },
+  "summary": {
+    "steps": 512,
+    "latency_ms_mean": 133.91285132456687,
+    "latency_ms_p50": 132.85857439041138,
+    "latency_ms_p95": 139.55015689134598,
+    "latency_ms_p99": 151.63260579109192,
+    "total_s": 68.56337987817824,
+    "accesses": 65536,
+    "hits": 33376,
+    "misses": 32160,
+    "demand_bytes": 404666449920,
+    "prefetch_issued": 0,
+    "prefetch_bytes": 0,
+    "prefetch_used": 0,
+    "prefetch_wasted": 0,
+    "prefetch_wasted_bytes": 0,
+    "miss_rate": 0.49072265625,
+    "prefetch_accuracy": null,
+    "miss_rate_wikitext": 0.51214599609375,
+    "miss_rate_fineweb": 0.46929931640625,
+    "steps_logits_match": 512,
+    "steps_routing_match": 512,
+    "exact_match": true,
+    "max_abs_diff_first_steps": 0.0
+  },
+  "env": {
+    "torch": "2.6.0+cu124",
+    "transformers": "4.57.6",
+    "python": "3.13.0",
+    "host": "gpu-11-1",
+    "slurm_job": "11074610",
+    "slurm_array_task": null,
+    "cuda_visible_devices": "3",
+    "gpu": "Tesla V100-PCIE-32GB",
+    "gpu_mem_gb": 31.7,
+    "cuda": "12.4",
+    "model": "allenai/OLMoE-1B-7B-0924",
+    "revision": "6d84c48581ece794365f2b8e9cfb043c68ade9c5"
+  },
+  "reference": "results/check_11074610/ref_float16_b1.pt",
+  "expert_bytes": 12582912,
+  "gpu_cache_gb": 3.0,
+  "gpu_peak_mem_gb": 3.927372455596924
+}

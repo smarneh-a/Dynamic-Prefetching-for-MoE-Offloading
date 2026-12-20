@@ -1,0 +1,92 @@
+{
+  "name": "offload_float16_b1_interleave_wiki2025_lru_s64_pf0_preload",
+  "config": {
+    "mode": "offload",
+    "dtype": "float16",
+    "attn": "sdpa",
+    "seed": 0,
+    "workload": {
+      "batch_size": 1,
+      "n_prompts": 32,
+      "n_tokens": 256,
+      "order": "interleave",
+      "domains": [
+        "wiki2025"
+      ]
+    },
+    "offload": {
+      "slots_per_layer": 64,
+      "policy": "lru",
+      "prefetch_budget": 0,
+      "prefetch_topk": 8,
+      "prefetch_min_score": 0.0,
+      "prefetch_gate_max": false,
+      "prefetch_oracle": false,
+      "prefetch_transfer_fraction": 0.0,
+      "prefetch_transfer_demand": false,
+      "prefetch_cache_guard": false,
+      "preload": true
+    },
+    "deterministic": true
+  },
+  "summary": {
+    "steps": 8192,
+    "latency_ms_mean": 133.15699045688234,
+    "latency_ms_p50": 133.17374140024185,
+    "latency_ms_p95": 134.38304867595434,
+    "latency_ms_p99": 136.41945894807577,
+    "total_s": 1090.8220658227801,
+    "accesses": 1048576,
+    "hits": 1048576,
+    "misses": 0,
+    "demand_bytes": 0,
+    "prefetch_issued": 0,
+    "prefetch_bytes": 0,
+    "prefetch_used": 0,
+    "prefetch_wasted": 0,
+    "prefetch_wasted_bytes": 0,
+    "prefetch_induced_misses": 0,
+    "prefetch_abstained": 0,
+    "prefetch_budget_cut": 0,
+    "prefetch_decisions": 0,
+    "prefetch_gate_cut": 0,
+    "prefetch_cache_cut": 0,
+    "prefetch_idle": 0,
+    "miss_rate": 0.0,
+    "prefetch_accuracy": null,
+    "prefetch_idle_share": null,
+    "miss_rate_wiki2025": 0.0
+  },
+  "env": {
+    "torch": "2.6.0+cu124",
+    "transformers": "4.57.6",
+    "python": "3.13.0",
+    "host": "gpu-10-1",
+    "slurm_job": "11926974",
+    "slurm_array_task": null,
+    "cuda_visible_devices": "1",
+    "code": {
+      "hash": "91e4a76c2518ca60",
+      "files": {
+        "src/moe_offload/__init__.py": "2d893cd7f86ab305",
+        "src/moe_offload/config.py": "8bbdd81f507a64aa",
+        "src/moe_offload/offload.py": "ad4b18896e077fa2",
+        "src/moe_offload/runner.py": "f666cd23825b5691",
+        "src/moe_offload/simulate.py": "76876facf5fb23b9",
+        "scripts/run_offload.py": "eae5bba64c58c9c9"
+      },
+      "git": null,
+      "git_dirty": null
+    },
+    "gpu": "Tesla V100-PCIE-32GB",
+    "gpu_mem_gb": 31.7,
+    "cuda": "12.4",
+    "model": "allenai/OLMoE-1B-7B-0924",
+    "revision": "6d84c48581ece794365f2b8e9cfb043c68ade9c5"
+  },
+  "reference": null,
+  "trace_predictions": true,
+  "expert_bytes": 12582912,
+  "gpu_cache_gb": 12.0,
+  "gpu_peak_mem_gb": 12.951554775238037
+}

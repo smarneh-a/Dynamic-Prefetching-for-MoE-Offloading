@@ -1,0 +1,61 @@
+node: gpu-11-1  job: 11147322_3  CUDA_VISIBLE_DEVICES: 3
+venv:    ../venvs/cosc738-offload
+HF_HOME: ../hf_cache
+
+=== 13:23:29 python scripts/record_hardware.py --out results/sweep_11147322/b8_interleave/hardware.json
+wrote results/sweep_11147322/b8_interleave/hardware.json
+
+=== 13:23:35 python scripts/run_offload.py --mode resident --dtype float16 --batch-size 8 --order interleave --n-prompts 8 --n-tokens 128 --out-dir results/sweep_11147322/b8_interleave --save-reference results/sweep_11147322/b8_interleave/ref.pt --save-trace results/sweep_11147322/b8_interleave/trace.npz
+device cuda  Tesla V100-PCIE-32GB  torch 2.6.0+cu124  transformers 4.57.6
+model loaded in 9 s
+resident_float16_b8_interleave                          p50   630.97 ms  p95   660.14 ms
+reference: results/sweep_11147322/b8_interleave/ref.pt
+routing trace: results/sweep_11147322/b8_interleave/trace.npz
+
+=== 13:26:40 python scripts/run_offload.py --mode offload --dtype float16 --batch-size 8 --order interleave --n-prompts 8 --n-tokens 128 --out-dir results/sweep_11147322/b8_interleave --reference results/sweep_11147322/b8_interleave/ref.pt --slots 64 --preload
+device cuda  Tesla V100-PCIE-32GB  torch 2.6.0+cu124  transformers 4.57.6
+1 configurations, 0 already done
+engine ready in 15 s; expert 12.00 MiB, 16 layers x 64 experts on host
+offload_float16_b8_interleave_lru_s64_pf0_preload       p50   573.20 ms  p95   640.47 ms  miss 0.000  exact YES
+
+=== 13:29:36 python scripts/run_offload.py --mode offload --dtype float16 --batch-size 8 --order interleave --n-prompts 8 --n-tokens 128 --out-dir results/sweep_11147322/b8_interleave --reference results/sweep_11147322/b8_interleave/ref.pt --slots 8,16,32 --policy lru,lfu
+device cuda  Tesla V100-PCIE-32GB  torch 2.6.0+cu124  transformers 4.57.6
+6 configurations, 0 already done
+engine ready in 14 s; expert 12.00 MiB, 16 layers x 64 experts on host
+offload_float16_b8_interleave_lru_s8_pf0                p50   629.52 ms  p95  1207.40 ms  miss 0.853  exact YES
+offload_float16_b8_interleave_lfu_s8_pf0                p50  1132.95 ms  p95  1222.94 ms  miss 0.853  exact YES
+offload_float16_b8_interleave_lru_s16_pf0               p50   948.10 ms  p95  1036.53 ms  miss 0.708  exact YES
+offload_float16_b8_interleave_lfu_s16_pf0               p50   943.49 ms  p95  1026.67 ms  miss 0.708  exact YES
+offload_float16_b8_interleave_lru_s32_pf0               p50   576.31 ms  p95   657.11 ms  miss 0.411  exact YES
+offload_float16_b8_interleave_lfu_s32_pf0               p50   577.19 ms  p95   661.64 ms  miss 0.411  exact YES
+
+=== 13:51:10 python scripts/run_offload.py --mode offload --dtype float16 --batch-size 8 --order interleave --n-prompts 8 --n-tokens 128 --out-dir results/sweep_11147322/b8_interleave --reference results/sweep_11147322/b8_interleave/ref.pt --slots 16 --prefetch-budget 4,8
+device cuda  Tesla V100-PCIE-32GB  torch 2.6.0+cu124  transformers 4.57.6
+2 configurations, 0 already done
+engine ready in 14 s; expert 12.00 MiB, 16 layers x 64 experts on host
+offload_float16_b8_interleave_lru_s16_pf4_k8_g0         p50   919.68 ms  p95  1027.81 ms  miss 0.690  pf_acc 0.998  exact YES
+offload_float16_b8_interleave_lru_s16_pf8_k8_g0         p50   882.50 ms  p95   991.42 ms  miss 0.667  pf_acc 0.996  exact YES
+
+=== 13:59:18 python scripts/run_offload.py --mode offload --dtype float16 --batch-size 8 --order interleave --n-prompts 8 --n-tokens 128 --out-dir results/sweep_11147322/b8_interleave --reference results/sweep_11147322/b8_interleave/ref.pt --slots 16 --prefetch-budget 8 --prefetch-oracle
+device cuda  Tesla V100-PCIE-32GB  torch 2.6.0+cu124  transformers 4.57.6
+1 configurations, 0 already done
+engine ready in 14 s; expert 12.00 MiB, 16 layers x 64 experts on host
+offload_float16_b8_interleave_lru_s16_pf8_k8_g0_oracle  p50  1045.14 ms  p95  1158.72 ms  miss 0.663  pf_acc 1.000  exact YES
+
+=== summary
+run                                                        exact   miss pf_acc   p50 ms   p95 ms cacheGB peakGB
+offload_float16_b8_interleave_lfu_s16_pf0                    YES  0.708      -   943.49  1026.67    3.00    4.0
+offload_float16_b8_interleave_lfu_s32_pf0                    YES  0.411      -   577.19   661.64    6.00    7.0
+offload_float16_b8_interleave_lfu_s8_pf0                     YES  0.853      -  1132.95  1222.94    1.50    2.5
+offload_float16_b8_interleave_lru_s16_pf0                    YES  0.708      -   948.10  1036.53    3.00    4.0
+offload_float16_b8_interleave_lru_s16_pf4_k8_g0              YES  0.690  0.998   919.68  1027.81    3.00    4.0
+offload_float16_b8_interleave_lru_s16_pf8_k8_g0              YES  0.667  0.996   882.50   991.42    3.00    4.0
+offload_float16_b8_interleave_lru_s16_pf8_k8_g0_oracle       YES  0.663  1.000  1045.14  1158.72    3.00    4.1
+offload_float16_b8_interleave_lru_s32_pf0                    YES  0.411      -   576.31   657.11    6.00    7.0
+offload_float16_b8_interleave_lru_s64_pf0_preload            YES  0.000      -   573.20   640.47   12.00   13.0
+offload_float16_b8_interleave_lru_s8_pf0                     YES  0.853      -   629.52  1207.40    1.50    2.5
+resident_float16_b8_interleave                                 -      -      -   630.97   660.14     all   13.1
+
+11 runs; exact-match failures: 0
+wrote results/sweep_11147322/b8_interleave/summary.csv
+failed steps: 0

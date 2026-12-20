@@ -1,0 +1,12 @@
+results\abstention_11920538\b1_burst\burst: 140 switches
+  policy                  p50 on p50 off  p95 on p95 off copies on copies off steps to mid
+  none                     161.8   137.5   219.9   142.1      0.00       0.00      -/-    
+  gate(max)                169.6   146.6   220.2   150.5     42.89      40.76      0/1    
+  gate(max)+CB             166.5   147.4   216.2   150.9     40.82      42.51      0/1    
+  gate(max)+TB             168.4   147.4   218.0   177.4     31.48      40.91      0/1    
+  gate(max)+TB+CB          165.2   147.8   213.2   151.3     31.08      42.17      0/0    
+  gate(max)+TBd            172.2   146.9   229.2   172.5      7.35      41.36      0/0    
+  gate(max)+TBd+CB         171.6   147.0   226.4   173.9      8.36      42.14      0/0    
+  always                   177.0   145.9   244.2   172.3     59.42      58.20      1/0    
+wrote results\analysis\burst_11920538.csv
+wrote results\analysis\burst_response_11920538.csv

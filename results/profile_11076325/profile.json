@@ -1,0 +1,113 @@
+{
+  "env": {
+    "torch_threads_default": 8,
+    "os_cpu_count": 52,
+    "slurm_cpus_per_task": "8",
+    "torch": "2.6.0+cu124",
+    "python": "Python 3.13.0 (main, Oct 10 2024, 15:06:37) [GCC 9.4.0]",
+    "cpus_usable": 8,
+    "gpu": "Tesla V100-PCIE-32GB",
+    "nvidia_smi_gpu": "index, clocks.current.sm [MHz], clocks.max.sm [MHz], utilization.gpu [%], power.draw [W], pstate\n0, 1380 MHz, 1380 MHz, 82 %, 50.33 W, P0\n1, 135 MHz, 1380 MHz, 0 %, 24.86 W, P0\n2, 1380 MHz, 1380 MHz, 92 %, 224.11 W, P0\n3, 135 MHz, 1380 MHz, 0 %, 27.50 W, P0",
+    "nvidia_smi_apps": "pid, used_gpu_memory [MiB]\n2325679, 1834 MiB\n1249697, 13036 MiB",
+    "lscpu": "CPU(s):              52\nThread(s) per core:  1\nNUMA node(s):        2\nModel name:          Intel(R) Xeon(R) Gold 6230R CPU @ 2.10GHz\nCPU MHz:             2999.993\nCPU max MHz:         4000.0000\nCPU min MHz:         1000.0000\nNUMA node0 CPU(s):   0-25\nNUMA node1 CPU(s):   26-51",
+    "load": "4.49 4.01 3.79 3/1586 2855264"
+  },
+  "op_overhead": {
+    "launch_us": 7.938847877085208,
+    "launch_plus_run_us": 7.9580144956707946,
+    "add_then_item_us": 30.622344464063644,
+    "linear_1x2048_enqueue_us": 211.54068130999804
+  },
+  "ab": [
+    {
+      "model": "resident",
+      "deterministic": true,
+      "threads": 8,
+      "median_ms": 286.81650292128325,
+      "min_ms": 284.81410071253777,
+      "max_ms": 294.4711446762085
+    },
+    {
+      "model": "resident",
+      "deterministic": false,
+      "threads": 8,
+      "median_ms": 246.59601785242558,
+      "min_ms": 245.2230118215084,
+      "max_ms": 251.81931629776955
+    },
+    {
+      "model": "engine_s64",
+      "deterministic": true,
+      "threads": 8,
+      "median_ms": 150.29899589717388,
+      "min_ms": 149.34594929218292,
+      "max_ms": 156.1835464090109,
+      "miss_rate": 0.14501953125
+    },
+    {
+      "model": "engine_s64",
+      "deterministic": false,
+      "threads": 8,
+      "median_ms": 122.57699202746153,
+      "min_ms": 121.78654596209526,
+      "max_ms": 128.14680859446526,
+      "miss_rate": 0.14501953125
+    },
+    {
+      "model": "engine_s8",
+      "deterministic": true,
+      "threads": 8,
+      "median_ms": 156.81488905102015,
+      "min_ms": 153.2000470906496,
+      "max_ms": 164.03155215084553,
+      "miss_rate": 0.64013671875
+    },
+    {
+      "model": "engine_s8",
+      "deterministic": false,
+      "threads": 8,
+      "median_ms": 131.6724382340908,
+      "min_ms": 124.54822100698948,
+      "max_ms": 141.54447428882122,
+      "miss_rate": 0.64013671875
+    }
+  ],
+  "profile": [
+    {
+      "model": "resident",
+      "wall_ms_per_step_profiled": 1159.1052286326885,
+      "gpu_kernel_ms_per_step": 1028.8944140000044,
+      "gpu_copy_ms_per_step": 1.7295797999992544,
+      "aten_ops_per_step": 76383.0,
+      "cpu_ms_per_step_in_regions": {
+        "region::self_attn": 0.0,
+        "region::mlp": 0.0
+      },
+      "gpu_busy_fraction": 0.8876626457924927
+    },
+    {
+      "model": "engine_s64",
+      "wall_ms_per_step_profiled": 389.6527595818043,
+      "gpu_kernel_ms_per_step": 421.04816739999904,
+      "gpu_copy_ms_per_step": 25.114163399999995,
+      "aten_ops_per_step": 18054.2,
+      "cpu_ms_per_step_in_regions": {
+        "region::self_attn": 0.0,
+        "region::mlp": 0.0
+      },
+      "gpu_busy_fraction": 1.080572784475824
+    },
+    {
+      "model": "engine_s8",
+      "wall_ms_per_step_profiled": 421.529970318079,
+      "gpu_kernel_ms_per_step": 494.1422636000003,
+      "gpu_copy_ms_per_step": 79.70310720000006,
+      "aten_ops_per_step": 18391.6,
+      "cpu_ms_per_step_in_regions": {
+        "region::self_attn": 0.0,
+        "region::mlp": 0.0
+      },
+      "gpu_busy_fraction": 1.1722589101484988
+    }
+  ]
+}

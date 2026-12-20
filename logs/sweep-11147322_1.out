@@ -1,0 +1,38 @@
+node: gpu-11-3  job: 11147322_1  CUDA_VISIBLE_DEVICES: 3
+venv:    ../venvs/cosc738-offload
+HF_HOME: ../hf_cache
+
+=== 13:23:29 python scripts/record_hardware.py --out results/sweep_11147322/b1_blocked/hardware.json
+wrote results/sweep_11147322/b1_blocked/hardware.json
+
+=== 13:23:31 python scripts/run_offload.py --mode resident --dtype float16 --batch-size 1 --order blocked --n-prompts 8 --n-tokens 128 --out-dir results/sweep_11147322/b1_blocked --save-reference results/sweep_11147322/b1_blocked/ref.pt --save-trace results/sweep_11147322/b1_blocked/trace.npz
+device cuda  Tesla V100-PCIE-32GB  torch 2.6.0+cu124  transformers 4.57.6
+model loaded in 9 s
+resident_float16_b1_blocked                             p50   290.86 ms  p95   372.03 ms
+reference: results/sweep_11147322/b1_blocked/ref.pt
+routing trace: results/sweep_11147322/b1_blocked/trace.npz
+
+=== 13:34:34 python scripts/run_offload.py --mode offload --dtype float16 --batch-size 1 --order blocked --n-prompts 8 --n-tokens 128 --out-dir results/sweep_11147322/b1_blocked --reference results/sweep_11147322/b1_blocked/ref.pt --slots 8,16,32 --policy lru,lfu
+device cuda  Tesla V100-PCIE-32GB  torch 2.6.0+cu124  transformers 4.57.6
+6 configurations, 0 already done
+engine ready in 14 s; expert 12.00 MiB, 16 layers x 64 experts on host
+offload_float16_b1_blocked_lru_s8_pf0                   p50   139.53 ms  p95   182.45 ms  miss 0.633  exact YES
+offload_float16_b1_blocked_lfu_s8_pf0                   p50   182.49 ms  p95   236.32 ms  miss 0.633  exact YES
+offload_float16_b1_blocked_lru_s16_pf0                  p50   165.04 ms  p95   210.12 ms  miss 0.488  exact YES
+offload_float16_b1_blocked_lfu_s16_pf0                  p50   144.05 ms  p95   177.17 ms  miss 0.483  exact YES
+offload_float16_b1_blocked_lru_s32_pf0                  p50   134.28 ms  p95   161.16 ms  miss 0.247  exact YES
+offload_float16_b1_blocked_lfu_s32_pf0                  p50   132.17 ms  p95   157.63 ms  miss 0.255  exact YES
+
+=== summary
+run                                                        exact   miss pf_acc   p50 ms   p95 ms cacheGB peakGB
+offload_float16_b1_blocked_lfu_s16_pf0                       YES  0.483      -   144.05   177.17    3.00    3.9
+offload_float16_b1_blocked_lfu_s32_pf0                       YES  0.255      -   132.17   157.63    6.00    6.9
+offload_float16_b1_blocked_lfu_s8_pf0                        YES  0.633      -   182.49   236.32    1.50    2.4
+offload_float16_b1_blocked_lru_s16_pf0                       YES  0.488      -   165.04   210.12    3.00    3.9
+offload_float16_b1_blocked_lru_s32_pf0                       YES  0.247      -   134.28   161.16    6.00    6.9
+offload_float16_b1_blocked_lru_s8_pf0                        YES  0.633      -   139.53   182.45    1.50    2.4
+resident_float16_b1_blocked                                    -      -      -   290.86   372.03     all   12.9
+
+7 runs; exact-match failures: 0
+wrote results/sweep_11147322/b1_blocked/summary.csv
+failed steps: 0

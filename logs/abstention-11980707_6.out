@@ -1,0 +1,145 @@
+node: gpu-11-1  job: 11980707_6  CUDA_VISIBLE_DEVICES: 0,1,2,3
+venv:    ../venvs/cosc738-offload
+HF_HOME: ../hf_cache
+node state (start) -> results/abstention_11980707/b8_neighbor/node_state_start.txt
+## jobs on this node
+       JOBID       USER         NAME   ST       TIME TRES_PER_NODE
+  11980707_6 user       cosc738-abst    R       0:01 gres:gpu:4
+## GPUs
+index, utilization.gpu [%], memory.used [MiB], pstate
+0, 0 %, 1 MiB, P0
+1, 0 %, 1 MiB, P0
+2, 1 %, 1 MiB, P0
+3, 0 %, 1 MiB, P0
+## GPU processes
+
+=== 01:56:33 python scripts/record_hardware.py --out results/abstention_11980707/b8_neighbor/hardware.json
+wrote results/abstention_11980707/b8_neighbor/hardware.json
+our GPU: visible 0; neighbor for the load: visible 1 (visible 1 (GPU1): PIX visible 2 (GPU2): PIX visible 3 (GPU3): PIX )
+node state (none) -> results/abstention_11980707/b8_neighbor/node_state_none.txt
+## jobs on this node
+       JOBID       USER         NAME   ST       TIME TRES_PER_NODE
+  11980707_6 user       cosc738-abst    R       0:27 gres:gpu:4
+## GPUs
+index, utilization.gpu [%], memory.used [MiB], pstate
+0, 0 %, 1 MiB, P0
+1, 0 %, 1 MiB, P0
+2, 0 %, 1 MiB, P0
+3, 1 %, 1 MiB, P0
+## GPU processes
+
+=== 01:56:49 python scripts/bench_pcie.py --out results/abstention_11980707/b8_neighbor/none/pcie.json
+expert_fp16  pinned=True   H2D  12.34 GB/s (  1.020 ms)  D2H  13.15 GB/s
+expert_fp16  pinned=False  H2D   5.19 GB/s (  2.422 ms)  D2H   4.28 GB/s
+expert_fp32  pinned=True   H2D  12.36 GB/s (  2.036 ms)  D2H  13.16 GB/s
+expert_fp32  pinned=False  H2D   5.12 GB/s (  4.915 ms)  D2H   4.35 GB/s
+64MiB        pinned=True   H2D  12.38 GB/s (  5.422 ms)  D2H  13.18 GB/s
+64MiB        pinned=False  H2D   5.18 GB/s ( 12.947 ms)  D2H   4.39 GB/s
+256MiB       pinned=True   H2D  12.38 GB/s ( 21.679 ms)  D2H  13.18 GB/s
+256MiB       pinned=False  H2D   5.21 GB/s ( 51.496 ms)  D2H   4.43 GB/s
+1GiB         pinned=True   H2D  12.38 GB/s ( 86.699 ms)  D2H  13.18 GB/s
+1GiB         pinned=False  H2D   5.22 GB/s (205.564 ms)  D2H   4.42 GB/s
+overlap torch.float16  copy 8.16 ms, matmul 13.53 ms, both 13.61 ms -> 0.99
+overlap torch.float32  copy 16.29 ms, matmul 21.52 ms, both 21.73 ms -> 0.99
+wrote results/abstention_11980707/b8_neighbor/none/pcie.json
+
+=== 01:57:13 python scripts/run_offload.py --mode offload --dtype float16 --batch-size 8 --order interleave --n-prompts 8 --n-tokens 128 --reference results/sweep_11147322/b8_interleave/ref.pt --track-link --out-dir results/abstention_11980707/b8_neighbor/none --slots 16 --prefetch-budget 0,8 --prefetch-min-score 0
+device cuda  Tesla V100-PCIE-32GB  torch 2.6.0+cu124  transformers 4.57.6  code 91e4a76c2518ca60 (git None)
+2 configurations, 0 already done
+engine ready in 15 s; expert 12.00 MiB, 16 layers x 64 experts on host
+offload_float16_b8_interleave_lru_s16_pf0               p50   562.05 ms  p95   658.99 ms  miss 0.708  exact YES
+offload_float16_b8_interleave_lru_s16_pf8_k8_g0         p50   570.89 ms  p95   624.47 ms  miss 0.667  pf_acc 0.996  exact YES
+
+=== 02:02:41 python scripts/run_offload.py --mode offload --dtype float16 --batch-size 8 --order interleave --n-prompts 8 --n-tokens 128 --reference results/sweep_11147322/b8_interleave/ref.pt --track-link --out-dir results/abstention_11980707/b8_neighbor/none --slots 16 --prefetch-budget 8 --prefetch-min-score 0.03 --gate-max 1
+device cuda  Tesla V100-PCIE-32GB  torch 2.6.0+cu124  transformers 4.57.6  code 91e4a76c2518ca60 (git None)
+1 configurations, 0 already done
+engine ready in 15 s; expert 12.00 MiB, 16 layers x 64 experts on host
+offload_float16_b8_interleave_lru_s16_pf8_k8_g0.03max   p50   572.14 ms  p95   612.37 ms  miss 0.668  pf_acc 0.998  exact YES
+
+=== 02:05:41 python scripts/run_offload.py --mode offload --dtype float16 --batch-size 8 --order interleave --n-prompts 8 --n-tokens 128 --reference results/sweep_11147322/b8_interleave/ref.pt --track-link --out-dir results/abstention_11980707/b8_neighbor/none --slots 16 --prefetch-budget 8 --prefetch-min-score 0.03 --gate-max 1 --transfer-fraction 1 --transfer-demand 1 --cache-guard 0,1
+device cuda  Tesla V100-PCIE-32GB  torch 2.6.0+cu124  transformers 4.57.6  code 91e4a76c2518ca60 (git None)
+2 configurations, 0 already done
+engine ready in 15 s; expert 12.00 MiB, 16 layers x 64 experts on host
+offload_float16_b8_interleave_lru_s16_pf8_k8_g0.03max_tb1d p50   574.64 ms  p95   685.48 ms  miss 0.678  pf_acc 0.999  exact YES
+offload_float16_b8_interleave_lru_s16_pf8_k8_g0.03max_tb1d_cg p50   571.04 ms  p95   628.95 ms  miss 0.634  pf_acc 0.999  exact YES
+load running (pid 1136951): --device 1 --duty 1.0
+node state (neighbor) -> results/abstention_11980707/b8_neighbor/node_state_neighbor.txt
+## jobs on this node
+       JOBID       USER         NAME   ST       TIME TRES_PER_NODE
+  11980707_6 user       cosc738-abst    R      14:56 gres:gpu:4
+## GPUs
+index, utilization.gpu [%], memory.used [MiB], pstate
+0, 0 %, 310 MiB, P0
+1, 1 %, 394 MiB, P0
+2, 0 %, 4 MiB, P0
+3, 0 %, 4 MiB, P0
+## GPU processes
+
+=== 02:11:18 python scripts/bench_pcie.py --out results/abstention_11980707/b8_neighbor/neighbor/pcie.json
+expert_fp16  pinned=True   H2D   6.19 GB/s (  2.031 ms)  D2H  11.21 GB/s
+expert_fp16  pinned=False  H2D   5.85 GB/s (  2.150 ms)  D2H   4.88 GB/s
+expert_fp32  pinned=True   H2D   6.20 GB/s (  4.058 ms)  D2H  11.24 GB/s
+expert_fp32  pinned=False  H2D   5.89 GB/s (  4.270 ms)  D2H   4.50 GB/s
+64MiB        pinned=True   H2D   6.21 GB/s ( 10.808 ms)  D2H  11.24 GB/s
+64MiB        pinned=False  H2D   5.13 GB/s ( 13.074 ms)  D2H   8.51 GB/s
+256MiB       pinned=True   H2D   6.21 GB/s ( 43.210 ms)  D2H  11.25 GB/s
+256MiB       pinned=False  H2D   5.66 GB/s ( 47.404 ms)  D2H   4.67 GB/s
+1GiB         pinned=True   H2D   6.21 GB/s (172.885 ms)  D2H  11.25 GB/s
+1GiB         pinned=False  H2D   6.06 GB/s (177.047 ms)  D2H   5.02 GB/s
+overlap torch.float16  copy 16.25 ms, matmul 27.16 ms, both 27.40 ms -> 0.99
+overlap torch.float32  copy 32.47 ms, matmul 43.21 ms, both 43.33 ms -> 1.00
+wrote results/abstention_11980707/b8_neighbor/neighbor/pcie.json
+
+=== 02:11:41 python scripts/run_offload.py --mode offload --dtype float16 --batch-size 8 --order interleave --n-prompts 8 --n-tokens 128 --reference results/sweep_11147322/b8_interleave/ref.pt --track-link --out-dir results/abstention_11980707/b8_neighbor/neighbor --slots 16 --prefetch-budget 0,8 --prefetch-min-score 0
+device cuda  Tesla V100-PCIE-32GB  torch 2.6.0+cu124  transformers 4.57.6  code 91e4a76c2518ca60 (git None)
+2 configurations, 0 already done
+engine ready in 117 s; expert 12.00 MiB, 16 layers x 64 experts on host
+offload_float16_b8_interleave_lru_s16_pf0               p50   970.05 ms  p95  1064.24 ms  miss 0.708  exact YES
+offload_float16_b8_interleave_lru_s16_pf8_k8_g0         p50  1069.94 ms  p95  1152.65 ms  miss 0.667  pf_acc 0.996  exact YES
+
+=== 02:22:35 python scripts/run_offload.py --mode offload --dtype float16 --batch-size 8 --order interleave --n-prompts 8 --n-tokens 128 --reference results/sweep_11147322/b8_interleave/ref.pt --track-link --out-dir results/abstention_11980707/b8_neighbor/neighbor --slots 16 --prefetch-budget 8 --prefetch-min-score 0.03 --gate-max 1
+device cuda  Tesla V100-PCIE-32GB  torch 2.6.0+cu124  transformers 4.57.6  code 91e4a76c2518ca60 (git None)
+1 configurations, 0 already done
+engine ready in 119 s; expert 12.00 MiB, 16 layers x 64 experts on host
+offload_float16_b8_interleave_lru_s16_pf8_k8_g0.03max   p50  1069.05 ms  p95  1153.87 ms  miss 0.668  pf_acc 0.998  exact YES
+
+=== 02:29:22 python scripts/run_offload.py --mode offload --dtype float16 --batch-size 8 --order interleave --n-prompts 8 --n-tokens 128 --reference results/sweep_11147322/b8_interleave/ref.pt --track-link --out-dir results/abstention_11980707/b8_neighbor/neighbor --slots 16 --prefetch-budget 8 --prefetch-min-score 0.03 --gate-max 1 --transfer-fraction 1 --transfer-demand 1 --cache-guard 0,1
+device cuda  Tesla V100-PCIE-32GB  torch 2.6.0+cu124  transformers 4.57.6  code 91e4a76c2518ca60 (git None)
+2 configurations, 0 already done
+engine ready in 124 s; expert 12.00 MiB, 16 layers x 64 experts on host
+offload_float16_b8_interleave_lru_s16_pf8_k8_g0.03max_tb1d p50   977.71 ms  p95  1068.10 ms  miss 0.708  pf_acc 1.000  exact YES
+offload_float16_b8_interleave_lru_s16_pf8_k8_g0.03max_tb1d_cg p50   977.17 ms  p95  1069.04 ms  miss 0.707  pf_acc 1.000  exact YES
+node state (end) -> results/abstention_11980707/b8_neighbor/node_state_end.txt
+## jobs on this node
+       JOBID       USER         NAME   ST       TIME TRES_PER_NODE
+  11980707_6 user       cosc738-abst    R      43:43 gres:gpu:4
+## GPUs
+index, utilization.gpu [%], memory.used [MiB], pstate
+0, 0 %, 1 MiB, P0
+1, 0 %, 1 MiB, P0
+2, 1 %, 1 MiB, P0
+3, 0 %, 1 MiB, P0
+## GPU processes
+
+=== summary
+--- none
+run                                                        exact   miss pf_acc   p50 ms   p95 ms cacheGB peakGB
+offload_float16_b8_interleave_lru_s16_pf0                    YES  0.708      -   562.05   658.99    3.00    4.0
+offload_float16_b8_interleave_lru_s16_pf8_k8_g0.03max        YES  0.668  0.998   572.14   612.37    3.00    4.0
+offload_float16_b8_interleave_lru_s16_pf8_k8_g0.03max_tb1d   YES  0.678  0.999   574.64   685.48    3.00    4.0
+offload_float16_b8_interleave_lru_s16_pf8_k8_g0.03max_tb1d_cg   YES  0.634  0.999   571.04   628.95    3.00    4.0
+offload_float16_b8_interleave_lru_s16_pf8_k8_g0              YES  0.667  0.996   570.89   624.47    3.00    4.0
+
+5 runs; exact-match failures: 0
+wrote results/abstention_11980707/b8_neighbor/none/summary.csv
+--- neighbor
+run                                                        exact   miss pf_acc   p50 ms   p95 ms cacheGB peakGB
+offload_float16_b8_interleave_lru_s16_pf0                    YES  0.708      -   970.05  1064.24    3.00    4.0
+offload_float16_b8_interleave_lru_s16_pf8_k8_g0.03max        YES  0.668  0.998  1069.05  1153.87    3.00    4.0
+offload_float16_b8_interleave_lru_s16_pf8_k8_g0.03max_tb1d   YES  0.708  1.000   977.71  1068.10    3.00    4.0
+offload_float16_b8_interleave_lru_s16_pf8_k8_g0.03max_tb1d_cg   YES  0.707  1.000   977.17  1069.04    3.00    4.0
+offload_float16_b8_interleave_lru_s16_pf8_k8_g0              YES  0.667  0.996  1069.94  1152.65    3.00    4.0
+
+5 runs; exact-match failures: 0
+wrote results/abstention_11980707/b8_neighbor/neighbor/summary.csv
+failed steps: 0

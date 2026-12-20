@@ -1,0 +1,27 @@
+trace results\trace_11147313\trace_b1_full.npz: 16384 steps, batch 1; 24 configurations
+policy  slots  pf  gate oracle   miss pf_acc wasted/step induced  MB/step   sec
+lru         4   0  0.00  False  0.827      -        0.00       0   1270.5   2.6
+lfu         4   0  0.00  False  0.827      -        0.00       0   1270.5   2.7
+belady      4   0  0.00  False  0.827      -        0.00       0   1270.5   3.5
+lru         8   0  0.00  False  0.636      -        0.00       0    976.6   2.5
+lfu         8   0  0.00  False  0.636      -        0.00       0    976.6   2.6
+belady      8   0  0.00  False  0.636      -        0.00       0    976.6   3.5
+lru        12   0  0.00  False  0.559      -        0.00       0    859.2   2.8
+lfu        12   0  0.00  False  0.551      -        0.00       0    845.9   3.0
+belady     12   0  0.00  False  0.427      -        0.00       0    656.2   3.7
+lru        16   0  0.00  False  0.479      -        0.00       0    735.8   2.9
+lfu        16   0  0.00  False  0.480      -        0.00       0    737.1   3.2
+belady     16   0  0.00  False  0.317      -        0.00       0    487.5   3.9
+lru        24   0  0.00  False  0.343      -        0.00       0    527.4   3.0
+lfu        24   0  0.00  False  0.356      -        0.00       0    547.0   3.3
+belady     24   0  0.00  False  0.187      -        0.00       0    287.3   3.7
+lru        32   0  0.00  False  0.234      -        0.00       0    358.9   2.8
+lfu        32   0  0.00  False  0.253      -        0.00       0    388.9   3.1
+belady     32   0  0.00  False  0.109      -        0.00       0    167.4   3.3
+lru        48   0  0.00  False  0.071      -        0.00       0    108.8   1.8
+lfu        48   0  0.00  False  0.090      -        0.00       0    137.5   2.2
+belady     48   0  0.00  False  0.027      -        0.00       0     40.7   2.1
+lru        64   0  0.00  False  0.000      -        0.00       0      0.8   1.0
+lfu        64   0  0.00  False  0.000      -        0.00       0      0.8   1.0
+belady     64   0  0.00  False  0.000      -        0.00       0      0.8   1.2
+wrote results\sim\b1_full_demand.csv

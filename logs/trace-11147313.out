@@ -1,0 +1,94 @@
+node: gpu-11-3  job: 11147313  CUDA_VISIBLE_DEVICES: 1
+venv:    ../venvs/cosc738-offload
+HF_HOME: ../hf_cache
+
+=== 13:23:19 python scripts/record_hardware.py --out results/trace_11147313/hardware.json
+wrote results/trace_11147313/hardware.json
+
+=== 13:23:25 python -m pytest -q tests
+............................................                             [100%]
+44 passed in 23.26s
+
+=== 13:23:50 python scripts/run_offload.py --mode offload --slots 64 --preload --batch-size 1 --n-prompts 32 --n-tokens 256 --order interleave --out-dir results/trace_11147313/full --save-trace results/trace_11147313/trace_b1_full.npz
+device cuda  Tesla V100-PCIE-32GB  torch 2.6.0+cu124  transformers 4.57.6
+1 configurations, 0 already done
+engine ready in 15 s; expert 12.00 MiB, 16 layers x 64 experts on host
+routing trace: results/trace_11147313/trace_b1_full.npz
+offload_float16_b1_interleave_lru_s64_pf0_preload       p50   131.89 ms  p95   133.18 ms  miss 0.000
+
+=== 14:00:53 python scripts/predictor_curve.py results/trace_11147313/trace_b1_full.npz --budget 8 --out results/trace_11147313/predictor_curve.json
+trace results/trace_11147313/trace_b1_full.npz: 16384 steps, batch 1, 16 layers, top-8 per token, budget 8
+
+  gate precision  recall prefetch/layer
+  0.00     0.849   0.849           8.00
+  0.01     0.849   0.848           8.00
+  0.02     0.855   0.843           7.88
+  0.03     0.947   0.695           5.87
+  0.04     0.988   0.495           4.01
+  0.05     0.997   0.346           2.78
+  0.06     0.999   0.243           1.95
+  0.07     1.000   0.172           1.38
+  0.08     1.000   0.124           0.99
+  0.09     1.000   0.091           0.73
+  0.10     1.000   0.067           0.54
+  0.11     1.000   0.050           0.40
+  0.12     1.000   0.038           0.30
+  0.13     1.000   0.029           0.23
+  0.14     1.000   0.023           0.18
+  0.15     1.000   0.018           0.15
+  0.16     1.000   0.015           0.12
+  0.17     1.000   0.012           0.09
+  0.18     1.000   0.010           0.08
+  0.19     1.000   0.008           0.06
+  0.20     1.000   0.007           0.05
+  0.21     1.000   0.006           0.05
+  0.22     1.000   0.005           0.04
+  0.23     1.000   0.004           0.03
+  0.24     1.000   0.004           0.03
+  0.25     1.000   0.003           0.02
+  0.26     1.000   0.003           0.02
+  0.27     1.000   0.002           0.02
+  0.28     1.000   0.002           0.02
+  0.29     1.000   0.002           0.01
+  0.30     1.000   0.002           0.01
+
+no gate, per predicted layer (layer l predicts l+1):
+  layer         1     2     3     4     5     6     7     8     9    10    11    12    13    14    15
+  precision  0.62  0.75  0.79  0.81  0.83  0.86  0.86  0.89  0.90  0.90  0.89  0.91  0.91  0.92  0.89
+  recall     0.62  0.75  0.79  0.81  0.83  0.86  0.86  0.89  0.90  0.90  0.89  0.91  0.91  0.92  0.89
+no gate, fineweb   precision 0.849 recall 0.849
+no gate, wikitext  precision 0.848 recall 0.848
+
+smallest gate reaching 80% precision: 0.0, 90%: 0.03
+wrote results/trace_11147313/predictor_curve.json
+
+=== 14:00:57 python scripts/run_offload.py --mode resident --batch-size 1 --n-prompts 8 --n-tokens 128 --order interleave --out-dir results/trace_11147313/detcheck --save-reference results/trace_11147313/detcheck/ref.pt
+device cuda  Tesla V100-PCIE-32GB  torch 2.6.0+cu124  transformers 4.57.6
+model loaded in 9 s
+resident_float16_b1_interleave                          p50   285.07 ms  p95   288.83 ms
+reference: results/trace_11147313/detcheck/ref.pt
+
+=== 14:11:06 python scripts/run_offload.py --mode resident --batch-size 1 --n-prompts 8 --n-tokens 128 --order interleave --out-dir results/trace_11147313/detcheck --no-deterministic --reference results/trace_11147313/detcheck/ref.pt
+device cuda  Tesla V100-PCIE-32GB  torch 2.6.0+cu124  transformers 4.57.6
+model loaded in 8 s
+resident_float16_b1_interleave_nodet                    p50   245.21 ms  p95   247.26 ms  exact YES
+
+=== 14:19:47 python scripts/run_offload.py --mode offload --batch-size 1 --n-prompts 8 --n-tokens 128 --order interleave --out-dir results/trace_11147313/detcheck --no-deterministic --reference results/trace_11147313/detcheck/ref.pt --slots 16 --prefetch-budget 0,8
+device cuda  Tesla V100-PCIE-32GB  torch 2.6.0+cu124  transformers 4.57.6
+2 configurations, 0 already done
+engine ready in 12 s; expert 12.00 MiB, 16 layers x 64 experts on host
+offload_float16_b1_interleave_nodet_lru_s16_pf0         p50   122.79 ms  p95   164.00 ms  miss 0.488  exact YES
+offload_float16_b1_interleave_nodet_lru_s16_pf8_k8_g0   p50   131.45 ms  p95   171.87 ms  miss 0.123  pf_acc 0.818  exact YES
+
+=== summary
+run                                                        exact   miss pf_acc   p50 ms   p95 ms cacheGB peakGB
+offload_float16_b1_interleave_nodet_lru_s16_pf0              YES  0.488      -   122.79   164.00    3.00    3.9
+offload_float16_b1_interleave_nodet_lru_s16_pf8_k8_g0        YES  0.123  0.818   131.45   171.87    3.00    3.9
+resident_float16_b1_interleave                                 -      -      -   285.07   288.83     all   12.9
+resident_float16_b1_interleave_nodet                         YES      -      -   245.21   247.26     all   12.9
+offload_float16_b1_interleave_lru_s64_pf0_preload              -  0.000      -   131.89   133.18   12.00   13.0
+
+5 runs; exact-match failures: 0
+wrote results/trace_11147313/summary.csv
+failed steps: 0
+next: sbatch scripts/sweep_gated.slurm results/sweep_<sweep jobid> <gate80>,<gate90>  (gates printed above)

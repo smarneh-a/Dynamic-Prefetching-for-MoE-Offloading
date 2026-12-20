@@ -1,0 +1,27 @@
+trace results\sweep_11147322\b4_interleave\trace.npz: 512 steps, batch 4; 24 configurations
+policy  slots  pf  gate oracle   miss pf_acc wasted/step induced  MB/step   sec
+lru         4   0  0.00  False  0.912      -        0.00       0   4468.9   0.3
+lfu         4   0  0.00  False  0.912      -        0.00       0   4468.9   0.3
+belady      4   0  0.00  False  0.912      -        0.00       0   4468.9   0.3
+lru         8   0  0.00  False  0.823      -        0.00       0   4030.6   0.3
+lfu         8   0  0.00  False  0.823      -        0.00       0   4030.6   0.3
+belady      8   0  0.00  False  0.823      -        0.00       0   4030.6   0.4
+lru        12   0  0.00  False  0.735      -        0.00       0   3603.1   0.3
+lfu        12   0  0.00  False  0.735      -        0.00       0   3602.6   0.3
+belady     12   0  0.00  False  0.735      -        0.00       0   3601.3   0.4
+lru        16   0  0.00  False  0.648      -        0.00       0   3174.1   0.3
+lfu        16   0  0.00  False  0.648      -        0.00       0   3173.9   0.3
+belady     16   0  0.00  False  0.647      -        0.00       0   3172.0   0.4
+lru        24   0  0.00  False  0.467      -        0.00       0   2287.6   0.3
+lfu        24   0  0.00  False  0.464      -        0.00       0   2274.9   0.3
+belady     24   0  0.00  False  0.458      -        0.00       0   2242.2   0.4
+lru        32   0  0.00  False  0.337      -        0.00       0   1650.8   0.2
+lfu        32   0  0.00  False  0.318      -        0.00       0   1556.8   0.3
+belady     32   0  0.00  False  0.247      -        0.00       0   1211.1   0.3
+lru        48   0  0.00  False  0.128      -        0.00       0    626.1   0.2
+lfu        48   0  0.00  False  0.118      -        0.00       0    579.7   0.2
+belady     48   0  0.00  False  0.060      -        0.00       0    295.1   0.2
+lru        64   0  0.00  False  0.005      -        0.00       0     24.0   0.1
+lfu        64   0  0.00  False  0.005      -        0.00       0     24.0   0.1
+belady     64   0  0.00  False  0.005      -        0.00       0     24.0   0.1
+wrote results\sim\b4_interleave_demand.csv

@@ -1,0 +1,86 @@
+node: gpu-10-1  job: 11926974  CUDA_VISIBLE_DEVICES: 1
+venv:    ../venvs/cosc738-offload
+HF_HOME: ../hf_cache
+
+=== 17:16:18 python scripts/record_hardware.py --out results/unseen_11926974/hardware.json
+wrote results/unseen_11926974/hardware.json
+
+=== 17:16:22 python scripts/run_offload.py --mode resident --dtype float16 --batch-size 1 --n-prompts 8 --n-tokens 128 --order interleave --domains wiki2025 --out-dir results/unseen_11926974/check --save-reference results/unseen_11926974/check/ref.pt
+device cuda  Tesla V100-PCIE-32GB  torch 2.6.0+cu124  transformers 4.57.6  code 91e4a76c2518ca60 (git None)
+model loaded in 8 s
+resident_float16_b1_interleave_wiki2025                 p50   284.65 ms  p95   287.38 ms
+reference: results/unseen_11926974/check/ref.pt
+
+=== 17:21:37 python scripts/run_offload.py --mode offload --dtype float16 --batch-size 1 --n-prompts 8 --n-tokens 128 --order interleave --domains wiki2025 --out-dir results/unseen_11926974/check --reference results/unseen_11926974/check/ref.pt --slots 64 --preload
+device cuda  Tesla V100-PCIE-32GB  torch 2.6.0+cu124  transformers 4.57.6  code 91e4a76c2518ca60 (git None)
+1 configurations, 0 already done
+engine ready in 15 s; expert 12.00 MiB, 16 layers x 64 experts on host
+offload_float16_b1_interleave_wiki2025_lru_s64_pf0_preload p50   155.87 ms  p95   156.99 ms  miss 0.000  exact YES
+
+=== 17:24:50 python scripts/run_offload.py --mode offload --dtype float16 --batch-size 1 --n-prompts 8 --n-tokens 128 --order interleave --domains wiki2025 --out-dir results/unseen_11926974/check --reference results/unseen_11926974/check/ref.pt --slots 16 --prefetch-budget 8 --prefetch-min-score 0.03
+device cuda  Tesla V100-PCIE-32GB  torch 2.6.0+cu124  transformers 4.57.6  code 91e4a76c2518ca60 (git None)
+1 configurations, 0 already done
+engine ready in 14 s; expert 12.00 MiB, 16 layers x 64 experts on host
+offload_float16_b1_interleave_wiki2025_lru_s16_pf8_k8_g0.03 p50   141.35 ms  p95   143.98 ms  miss 0.180  pf_acc 0.929  exact YES
+
+=== 17:27:44 python scripts/run_offload.py --mode offload --dtype float16 --slots 64 --preload --batch-size 1 --n-prompts 32 --n-tokens 256 --order interleave --domains wiki2025 --out-dir results/unseen_11926974/trace --save-trace results/unseen_11926974/trace_wiki2025_b1_full.npz
+device cuda  Tesla V100-PCIE-32GB  torch 2.6.0+cu124  transformers 4.57.6  code 91e4a76c2518ca60 (git None)
+1 configurations, 0 already done
+engine ready in 15 s; expert 12.00 MiB, 16 layers x 64 experts on host
+routing trace: results/unseen_11926974/trace_wiki2025_b1_full.npz
+offload_float16_b1_interleave_wiki2025_lru_s64_pf0_preload p50   133.17 ms  p95   134.38 ms  miss 0.000
+
+=== 17:46:42 python scripts/predictor_curve.py results/unseen_11926974/trace_wiki2025_b1_full.npz --budget 8 --out results/unseen_11926974/predictor_curve.json
+trace results/unseen_11926974/trace_wiki2025_b1_full.npz: 8192 steps, batch 1, 16 layers, top-8 per token, budget 8
+
+  gate precision  recall prefetch/layer
+  0.00     0.848   0.848           8.00
+  0.01     0.848   0.847           8.00
+  0.02     0.853   0.842           7.90
+  0.03     0.947   0.696           5.88
+  0.04     0.988   0.492           3.99
+  0.05     0.997   0.344           2.76
+  0.06     0.999   0.242           1.94
+  0.07     1.000   0.173           1.38
+  0.08     1.000   0.126           1.01
+  0.09     1.000   0.093           0.75
+  0.10     1.000   0.070           0.56
+  0.11     1.000   0.053           0.42
+  0.12     1.000   0.040           0.32
+  0.13     1.000   0.031           0.25
+  0.14     1.000   0.024           0.19
+  0.15     1.000   0.019           0.15
+  0.16     1.000   0.016           0.13
+  0.17     1.000   0.013           0.10
+  0.18     1.000   0.011           0.08
+  0.19     1.000   0.009           0.07
+  0.20     1.000   0.008           0.06
+  0.21     1.000   0.006           0.05
+  0.22     1.000   0.005           0.04
+  0.23     1.000   0.005           0.04
+  0.24     1.000   0.004           0.03
+  0.25     1.000   0.003           0.03
+  0.26     1.000   0.003           0.02
+  0.27     1.000   0.003           0.02
+  0.28     1.000   0.002           0.02
+  0.29     1.000   0.002           0.02
+  0.30     1.000   0.002           0.01
+
+no gate, per predicted layer (layer l predicts l+1):
+  layer         1     2     3     4     5     6     7     8     9    10    11    12    13    14    15
+  precision  0.61  0.76  0.79  0.80  0.83  0.86  0.86  0.89  0.90  0.89  0.89  0.91  0.91  0.92  0.89
+  recall     0.61  0.76  0.79  0.80  0.83  0.86  0.86  0.89  0.90  0.89  0.89  0.91  0.91  0.92  0.89
+no gate, wiki2025  precision 0.848 recall 0.848
+
+smallest gate reaching 80% precision: 0.0, 90%: 0.03
+wrote results/unseen_11926974/predictor_curve.json
+
+=== summary
+run                                                        exact   miss pf_acc   p50 ms   p95 ms cacheGB peakGB
+offload_float16_b1_interleave_wiki2025_lru_s16_pf8_k8_g0.03   YES  0.180  0.929   141.35   143.98    3.00    3.9
+offload_float16_b1_interleave_wiki2025_lru_s64_pf0_preload   YES  0.000      -   155.87   156.99   12.00   12.9
+resident_float16_b1_interleave_wiki2025                        -      -      -   284.65   287.38     all   12.9
+
+3 runs; exact-match failures: 0
+wrote results/unseen_11926974/check/summary.csv
+failed steps: 0

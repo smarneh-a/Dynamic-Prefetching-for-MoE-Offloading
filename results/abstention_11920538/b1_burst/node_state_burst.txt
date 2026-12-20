@@ -1,0 +1,36 @@
+# Tue Dec  8 15:09:23 +04 2026  node gpu-11-3
+## jobs on this node
+       JOBID       USER         NAME   ST       TIME TRES_PER_NODE
+  11920538_3 user       cosc738-abst    R       0:25 gres:gpu:2
+## GPUs
+index, utilization.gpu [%], memory.used [MiB], pstate
+0, 0 %, 310 MiB, P0
+1, 99 %, 394 MiB, P0
+2, 0 %, 4 MiB, P0
+3, 0 %, 4 MiB, P0
+## GPU processes
+gpu_uuid, pid, process_name, used_gpu_memory [MiB]
+GPU-b2f4fa61-ea71-5e39-c472-c210c905564a, 271809, python, 306 MiB
+GPU-01fec9fd-d6fc-f99f-c350-adc9162a9b95, 271809, python, 390 MiB
+## topology
+	[4mGPU0	GPU1	GPU2	GPU3	NIC0	CPU Affinity	NUMA Affinity	GPU NUMA ID[0m
+GPU0	 X 	PIX	PIX	PIX	PIX	0-25	0		N/A
+GPU1	PIX	 X 	PIX	PIX	PIX	0-25	0		N/A
+GPU2	PIX	PIX	 X 	PIX	PIX	0-25	0		N/A
+GPU3	PIX	PIX	PIX	 X 	PIX	0-25	0		N/A
+NIC0	PIX	PIX	PIX	PIX	 X 				
+
+Legend:
+
+  X    = Self
+  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)
+  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node
+  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)
+  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)
+  PIX  = Connection traversing at most a single PCIe bridge
+  NV#  = Connection traversing a bonded set of # NVLinks
+
+NIC Legend:
+
+  NIC0: mlx5_0
+

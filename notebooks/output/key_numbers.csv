@@ -1,0 +1,157 @@
+section,quantity,paper,notebook,vs paper,note
+1 Exactness,"offload runs, check job 11074610",,24,,16 fp16 b1 + 4 fp32 b1 + 4 fp16 b4
+1 Exactness,"offload runs, jobs B+C (sweep folders)",,52,,
+1 Exactness,"offload runs, job D",,55,,
+1 Exactness,"offload runs, job E",,35,,
+1 Exactness,"offload runs, earlier jobs (check, B, C, D, E)",,166,,counted here: 24+52+55+35 = 166 (preload runs of B and D included)
+1 Exactness,"offload runs, job G",,50,,
+1 Exactness,"offload runs, G2-rerun",,10,,
+1 Exactness,"offload runs, G-extra",,42,,
+1 Exactness,"offload runs, job U",,2,,
+1 Exactness,"offload runs, job A deterministic-off check",,2,,"engine at 16 slots with and without prefetch, deterministic off"
+1 Exactness,all checked offload runs / bit-identical,,272 / 272,,
+2 Cache capacity,"b1 full trace, 16 slots: LRU / LFU / Belady miss rate",47.9 / 48.0 / 31.7,47.9 / 48.0 / 31.7,match,paper gives percentages
+2 Cache capacity,"b1 full trace, 32 slots: LRU / LFU / Belady",,0.234 / 0.253 / 0.109,,
+2 Cache capacity,"b4, 16 slots: LRU / LFU / Belady",,0.648 / 0.648 / 0.647,,
+2 Cache capacity,"b8, 16 slots: LRU / LFU / Belady",,0.708 / 0.708 / 0.708,,
+2 Cache capacity,"b4 / b8, 32 slots: LRU / LFU / Belady",,0.337 / 0.318 / 0.247; 0.411 / 0.411 / 0.411,,
+3 Cost of offloading,"b1: p50 above preload, LRU 16 slots, main and repeat run (%)",3-6,3-6,match,"exact values: 5.72, 2.53"
+3 Cost of offloading,"b4: p50 above preload, LRU 16 slots, main and repeat run (%)",,2-5,,"exact values: 1.89, 4.51"
+3 Cost of offloading,"b8: p50 above preload, LRU 16 slots, main and repeat run (%)",,9-10,,"exact values: 8.88, 10.21"
+3 Cost of offloading,"b1: PCIe overlap, no prefetch, LRU/LFU 8-32 slots",,0.83-0.88,,
+3 Cost of offloading,"b8: PCIe overlap, no prefetch, LRU/LFU 8-32 slots",,0.85-0.93,,
+3 Cost of offloading,b4: PCIe overlap vs the first (slow) preload run,,0.93-1.09,,
+3 Cost of offloading,"b4: PCIe overlap, LRU 16 repeat run vs the repeat preload run",,0.95,,the main LRU 16 run against the repeat preload gives 0.931
+3 Cost of offloading,"b1: ms per missed expert, no prefetch (main runs)",,0.07-0.10,,
+3 Cost of offloading,"b4: ms per missed expert, no prefetch (main runs)",,0.46-0.98,,
+3 Cost of offloading,"b8: ms per missed expert, no prefetch (main runs)",,0.78-1.20,,
+4 Predictor and gate,"predictor precision, no gate, b1 (WikiText+FineWeb)",84.9%,84.9%,match,
+4 Predictor and gate,"precision, no gate: FineWeb / WikiText",,0.849 / 0.848,,
+4 Predictor and gate,precision for layer 1 / from layer 8 on (min-max),,0.62 / 0.89-0.92,,
+4 Predictor and gate,gate calibrated on prompts 8-31 (90% target),0.03,0.03,match,
+4 Predictor and gate,gate 0.03: precision on evaluation prompts 0-7,0.947,0.947,match,
+4 Predictor and gate,gate 0.03: prefetches per layer (vs 8),5.9,5.9,match,
+4 Predictor and gate,calibrated on WikiText alone: gate / precision on FineWeb,0.03 / 0.948,0.03 / 0.948,match,
+4 Predictor and gate,"gate 0.03, evaluation precision: code / FineWeb / WikiText",0.940-0.948,0.940-0.948,match,
+4 Predictor and gate,"gate 0.03, positions 0-7 of a prompt: precision (min-max over FineWeb, WikiText)",,0.931-0.940,,
+4 Predictor and gate,reliability above tau: largest gap code below the other domains,0.02,0.02,match,"paper, Appendix B: 'at most about 0.02 lower'"
+4 Predictor and gate,"mean gate 0.03, b4: share of idle decisions",38,38,match,
+4 Predictor and gate,"mean gate 0.03, b8: share of idle decisions",,59%,,
+4 Predictor and gate,b4 miss rate: mean gate / max gate,,0.623 / 0.561,,
+4 Predictor and gate,b4 top-8 candidates precision,99%,99%,match,
+4 Predictor and gate,b1: mean and max gate give the same miss rate,,0.193 / 0.193,,
+5a Traffic b1 (H1),"job E, neighbor: always vs none, p95 (ms) [CI]",,"+17.0 [+14.4, +20.6]",,
+5a Traffic b1 (H1),"job E, neighbor: gate+TB vs always, p95 [CI]",,"-22.4 [-25.4, -20.3]",,
+5a Traffic b1 (H1),"job E, same GPU: gate+TB vs always, p95 [CI]",,"-21.2 [-24.1, -19.4]",,
+5a Traffic b1 (H1),"job E: gate+TB vs always, p95 change in % (neighbor, same)",,-9.4 / -9.5,,
+5a Traffic b1 (H1),"job E: gate+TB vs none, p95 [CI], neighbor; same",,"-5.4 [-7.3, -3.8]; -18.6 [-20.8, -17.2]",,
+5a Traffic b1 (H1),"job E: wasted bytes, gate+TB vs always (% fewer; neighbor, same)",,85 / 83,,
+5a Traffic b1 (H1),"job E: wasted GB per run, always / gate+TB (neighbor)",,275.8 / 40.5,,
+5a Traffic b1 (H1),"job E, none: copies allowed per decision, TB only / gate+TB",,7.9 / 7.9,,
+5a Traffic b1 (H1),"job E, neighbor: copies allowed per decision, TB only / gate+TB",,3.6 / 3.5,,
+5a Traffic b1 (H1),"job E, same: copies allowed per decision, TB only / gate+TB",,4.5 / 4.8,,
+5a Traffic b1 (H1),"job E, no traffic: TB only vs always, p50 (cost of timing the copies)",,+0.5,,
+5a Traffic b1 (H1),"job G, neighbor: always vs none, p95 [CI]",,"+16.8 [+14.2, +20.5]",,
+5a Traffic b1 (H1),"job G, neighbor: gate+TB vs none, p95 [CI]",,"-5.1 [-7.0, -3.6]",,
+5a Traffic b1 (H1),"job G, neighbor: gate+TB+CB vs none, p95 [CI]",,"-6.8 [-8.3, -5.0]",,
+5a Traffic b1 (H1),"job G, neighbor: gate+TBd vs none, p95 [CI]",,"+5.8 [+5.0, +7.2]",,
+5a Traffic b1 (H1),"job G, neighbor: wasted GB/run always / gate+TB / gate+TBd",,275.8 / 40.7 / 8.2,,
+5a Traffic b1 (H1),"job G, neighbor: gate+TB vs always, wasted bytes % fewer / p95 % lower",,85 / 9.2,,
+5a Traffic b1 (H1),"G-extra, same GPU: gate+TB vs none, p95 [CI]",,"-20.3 [-21.9, -17.7]",,
+5a Traffic b1 (H1),"G-extra, same GPU: gate+TB+CB vs none, p95 [CI]",,"-21.5 [-23.2, -19.6]",,
+5a Traffic b1 (H1),"G-extra, same GPU: always vs none, p95 [CI]",,"+2.8 [-0.2, +5.7]",,
+5b Bursts (H5),copies/step on / off: gate+TB,,31.5 / 40.9,,
+5b Bursts (H5),copies/step on / off: gate+TBd,,7.3 / 41.4,,
+5b Bursts (H5),"copies/step on / off: gate alone, always",,42.9 / 40.8; 59.4 / 58.2,,
+5b Bursts (H5),p95 during bursts: always / gate+TB+CB / none (ms),,244.2 / 213.2 / 219.9,,
+5b Bursts (H5),budget rules: median steps to react after a switch (min-max),,0-1,,
+5c Link-bound (H2),"job E b4: plain TB copies allowed of 8, all three levels (min-max)",7.5-8,7.5-8,match,under traffic only: 7.52-7.78
+5c Link-bound (H2),"job G b4 neighbor: always vs none, p95",,+60.7,,
+5c Link-bound (H2),"job G b4 neighbor: gate+TB vs none, p95 [CI]",,"+62.0 [+46.4, +68.0]",,
+5c Link-bound (H2),"job G b4 neighbor: gate+TBd vs none, p95 [CI]; abstain %",,"+6.6 [+5.9, +8.4]; 99.6",,
+5c Link-bound (H2),job G b4 no traffic: gate+TBd abstain %,,0.5,,
+5c Link-bound (H2),job G b1 neighbor: gate+TBd abstain % (over-abstains at b1),,65,,
+5c Link-bound (H2),"G-extra b8 neighbor: gate+TBd vs none, p95 [CI]; abstain %",,"+3.9 [-0.8, +7.6]; 99.3",,
+5c Link-bound (H2),"G-extra b8 neighbor: always / gate vs none, p95",,+88.4 / +89.6,,
+5d Cache budget (H3),b4 sim: induced misses gate -> gate+CB,,18593 -> 4728,,
+5d Cache budget (H3),b4 sim: induced misses cut by CB (%),75,75,match,
+5d Cache budget (H3),b4 sim miss rate: gate+CB / always / none,0.501 / 0.557 / 0.648,0.501 / 0.557 / 0.648,match,
+5d Cache budget (H3),"b4 sim: bytes vs no prefetch, always / gate+CB / oracle+CB (%)",,16 / 5.5 / 0.9,,
+5d Cache budget (H3),"b4 sim: always, prefetch accuracy (%) and induced misses per step",,98.6 / 37,,
+5d Cache budget (H3),"job G b4 neighbor: gate+CB vs none, p95 [CI]",,"-0.1 [-8.7, +6.9]",,
+5d Cache budget (H3),"G-extra b4 same GPU: gate+CB vs none, p95 [CI]",,"-45.2 [-54.8, -39.8]",,
+5d Cache budget (H3),"G-extra b4 same GPU: induced misses per step, gate -> gate+CB",,36.3 -> 9.2,,
+5e Domain shift (H4),"code shift, neighbor: always vs none, p95 [CI]",,"+15.9 [+13.2, +17.7]",,
+5e Domain shift (H4),"code shift, neighbor: gate vs none, p95 [CI]",,"-1.7 [-4.8, -0.0]",,
+5e Domain shift (H4),"code shift, neighbor: gate+TBd vs none, p95 [CI]",,"+5.5 [+3.1, +6.7]",,
+5e Domain shift (H4),"code shift, neighbor: miss rate none / always / gate",,0.406 / 0.121 / 0.184,,
+5e Domain shift (H4),"code shift, neighbor: wasted MB/step always / gate",,124.3 / 31.1,,
+5e Domain shift (H4),miss rate at positions 0-7: after a domain switch / after the same domain,0.579 / 0.576,0.579 / 0.576,match,"stored analyze_runs.py output (job B), not rerun"
+5f Simulator,validate_G.log: reproduced exactly / replayable,,30 / 32,,
+5f Simulator,validate_Gextra.log: reproduced exactly / replayable,,20 / 22,,
+6 Figures,regenerated harm.csv identical to paper/data,,1,,1 = byte-identical (line endings normalised)
+6 Figures,regenerated reliability.csv identical to paper/data,,1,,1 = byte-identical (line endings normalised)
+6 Figures,regenerated table_cache.tex identical to paper/data,,1,,1 = byte-identical (line endings normalised)
+6 Figures,regenerated table_traffic.tex identical to paper/data,,1,,1 = byte-identical (line endings normalised)
+6c Unseen text (App. A),"precision, no gate: wiki2025 / WikiText",84.8,84.8,match,"paper: 'the next layer uses 84.8% of the candidates, the same as on WikiText'"
+6c Unseen text (App. A),"gate 0.03, evaluation precision: wiki2025 / WikiText",0.943 / 0.945,0.943 / 0.945,match,
+6c Unseen text (App. A),"calibrated gate, 90% / 95% target: pooled / WikiText / FineWeb / wiki2025",0.03,0.03,match,paper: 'calibrating on this set gives the same threshold'
+6d Baselines (App. C),b1 miss rate: none / top-4 / gate 0.04 / top-8 / oracle,48.8 / 29.4 / 28.5 / 12.3 / 3.6,48.8 / 29.4 / 28.5 / 12.3 / 3.6,match,
+6d Baselines (App. C),b1 wasted MiB per step: top-4 / gate 0.04,,12 / 5,,
+6d Baselines (App. C),"b1 wasted bytes, top-4 / gate 0.04 (times)",2.3,2.3,match,11.68 / 5.09 MiB per step
+6d Baselines (App. C),"gate 0.04: prefetches per layer (evaluation prompts, section 4)",4,4,match,paper: 'also prefetches about four experts per layer'
+6d Baselines (App. C),top-8 miss reduction as a share of the oracle's (%),81,81,match,
+6d Baselines (App. C),oracle / none miss rate at b4; b8,54.7 / 64.8; 66.3 / 70.8,54.7 / 64.8; 66.3 / 70.8,match,
+6d Baselines (App. C),job D b1 p50 (ms): oracle / none,139.5 / 139.1,139.5 / 139.1,match,
+6d Baselines (App. C),job D b1 PCIe overlap: none / gate 0.03 / top-8 / oracle,0.88 / 0.83 / 0.82 / 0.89,0.88 / 0.83 / 0.82 / 0.89,match,
+6d Baselines (App. C),"b1 miss rate, blocked order: none / top-8 / gate 0.03",,0.488 / 0.123 / 0.193,,interleaved: 0.4877 / 0.1232 / 0.1931
+6d Baselines (App. C),"b1 miss rate, interleaved order: none / top-8 / gate 0.03",,0.488 / 0.123 / 0.193,,
+6d Baselines (App. C),largest LRU/LFU miss-rate difference under both domain shifts (points),1.2,1.2,match,
+6d Baselines (App. C),"job D: p50 reduction from 8 to 32 slots, no prefetch, b1 / b4 / b8 (ms)",4 / 35 / 56,4 / 35 / 56,match,
+6e Traffic table (App.),no-prefetch p95 (ms): b1 nb / b1 same / b4 nb / b4 same / b8 nb,221.1 / 220.3 / 677.7 / 676.1 / 1064.2,221.1 / 220.3 / 677.7 / 676.1 / 1064.2,match,
+6e Traffic table (App.),b1 wasted MiB per step: always / gate / gate+TB neighbor / gate+TB same,128 / 32 / 19 / 21,128 / 32 / 19 / 21,match,always and gate waste the same under same-GPU traffic (128.4 and 32.4)
+6e Traffic table (App.),"bursty traffic: always vs none, p95 (ms) [CI]","21.0 [11.6, 30.1]","21.0 [11.6, 30.1]",match,
+6e Traffic table (App.),"no traffic: p50 above no prefetch, all prefetch configurations, b1; b4 (ms)",6.7-8.3; 14.6-25.2,6.7-8.3; 14.6-25.2,match,"job G-extra, whose configurations ran in one process"
+6e Traffic table (App.),no traffic: configurations whose p50 interval includes zero (b1 and b4),,0,,
+6e Traffic table (App.),"no traffic: lowest lower bound of the p50 intervals, b1 / b4 (ms)",6.5 / 11.1,6.5 / 11.1,match,
+6f Paper text,"peak GPU memory, 16 / 32 slots, largest over b1, b4, b8 (GiB)",4.1 / 7.0,4.1 / 7.0,match,job D; torch.cuda.max_memory_allocated
+6f Paper text,"GPU memory of the expert slots, 16 / 32 slots (GiB)",3.0 / 6.0,3.0 / 6.0,match,slots x 16 layers x bytes per expert
+6f Paper text,"bandwidth of our expert copies: none / neighbor / same (GB/s, median over run folders)",12.3 / 6.1 / 6.0,12.3 / 6.1 / 6.0,match,per folder: none 12.22-12.28; neighbor 6.13-6.13; same 6.02-6.03
+6f Paper text,"largest miss-rate difference, full set vs timed subset, b1, 8/16/32 slots, LRU and LFU",0.013,0.013,match,
+6f Paper text,offload runs that are not bit-identical to the resident model,0,0,match,
+6f Paper text,"b1, 8 slots: LRU / LFU / Belady miss rate (%)",63.6 / 63.6 / 63.6,63.6 / 63.6 / 63.6,match,
+6f Paper text,"32 slots: LRU / LFU / Belady miss rate (%), b1; b4; b8",23.4 / 25.3 / 10.9; 33.7 / 31.8 / 24.7; 41.1 / 41.1 / 41.1,23.4 / 25.3 / 10.9; 33.7 / 31.8 / 24.7; 41.1 / 41.1 / 41.1,match,
+6f Paper text,"16 slots: LRU miss rate (%), b4 / b8",64.8 / 70.8,64.8 / 70.8,match,
+6f Paper text,"distinct experts needed per layer and step, b4 / b8",,25.5 / 39.3,,paper: 'around 25 and 39'; exact 25.5 and 39.3
+6f Paper text,PCIe overlap without prefetch across the three batch sizes (min-max),0.83-0.95,0.83-0.95,match,"b1 and b8: LRU/LFU, 8-32 slots; b4: LRU 16 slots, repeat run against the repeat preload"
+6f Paper text,"b1 neighbor / same: always vs none, p95 (ms)",16.8 / 2.8,16.8 / 2.8,match,
+6f Paper text,"b1 neighbor / same: gate+TB wasted bytes, % fewer than always",85 / 84,85 / 84,match,exact 85.2 and 83.5; abstract: '84-85%'
+6f Paper text,"b1 neighbor / same: gate+TB+CB wasted bytes, % fewer than always",85 / 83,85 / 83,match,exact 85.2 and 83.4; conclusion: '83-85%'
+6f Paper text,"b1 neighbor / same: gate+TB vs always, p95 (ms)",21.9 / 23.1,21.9 / 23.1,match,
+6f Paper text,b1 neighbor / same: gate+TB p95 below always (%),9-10,9-10,match,abstract; exact 9.2 and 10.3
+6f Paper text,"b1 neighbor / same: gate+TB vs none, p95 (ms)",5.1 / 20.3,5.1 / 20.3,match,
+6f Paper text,"b1 neighbor: gate+TB vs none, p50 (ms)",2.6,2.6,match,
+6f Paper text,"b1 neighbor / same: gate+TB vs none, p95 (ms), earlier run on another node (job E)",5.4 / 18.6,5.4 / 18.6,match,
+6f Paper text,"b1 neighbor / same: gate+TB+CB vs none, p95 (ms)",6.8 / 21.5,6.8 / 21.5,match,
+6f Paper text,b1 neighbor / same: gate+TB copies allowed per decision,3.5 / 4.7,3.5 / 4.7,match,
+6f Paper text,"b1: gate+TB abstains completely (% of decisions, min-max)",1-3,1-3,match,
+6f Paper text,"bursts: copies cut during bursts, gate+TB and gate+TB+CB (%, min-max)",23-26,23-26,match,
+6f Paper text,"b4 neighbor: gate+TB vs none, p95 (ms)",62,62,match,
+6f Paper text,"gate+TBd neighbor: abstains (%), b4 / b8",99.6 / 99.3,99.6 / 99.3,match,
+6f Paper text,"gate+TBd vs none, neighbor, p95 (ms), b4 / b8",6.6 / 3.9,6.6 / 3.9,match,
+6f Paper text,"always vs none, neighbor, p95 (ms), b4 / b8",60.7 / 88.4,60.7 / 88.4,match,
+6f Paper text,b1 neighbor: gate+TBd abstains (%) / p95 vs none / p95 vs gate+TB (ms),65 / 5.8 / 11,65 / 5.8 / 11,match,
+6f Paper text,"b4 sim: induced misses per step, always / gate",37 / 36,37 / 36,match,
+6f Paper text,b4 sim miss rate: gate / gate+CB / none,0.561 / 0.501 / 0.648,0.561 / 0.501 / 0.648,match,
+6f Paper text,"b4 same GPU: gate+CB below none, p95 (ms)",45,45,match,
+6f Paper text,b4 same GPU: gate+TBd abstains (%) / its p95 above gate+CB (ms),95 / 50,95 / 50,match,paper: 'about 50 ms'; exact 49.3
+6f Paper text,"b4 neighbor: gate+CB below always, p95 (ms)",61,61,match,
+6f Paper text,predictor precision without the gate: code / WikiText,0.845 / 0.848,0.845 / 0.848,match,"evaluation prompts 0-7, as for the gate precisions"
+6f Paper text,smallest gate with 90% precision: WikiText / FineWeb / code,0.03 / 0.03 / 0.03,0.03 / 0.03 / 0.03,match,
+6f Paper text,95% target: WikiText / FineWeb / code,0.04 / 0.04 / 0.04,0.04 / 0.04 / 0.04,match,Appendix B
+6f Paper text,"code shift: gate copies nothing, code / WikiText (% of decisions)",18.5 / 6.9,18.5 / 6.9,match,
+6f Paper text,"code shift: miss rate without prefetch, code / WikiText",0.316 / 0.496,0.316 / 0.496,match,
+6f Paper text,"no traffic: p50 above no prefetch, b1; b4 (ms, min-max)",7-8; 15-25,7-8; 15-25,match,
+6f Paper text,"b1, no traffic: largest p95 difference between identical runs (ms)",26,26,match,"jobs D, E, G and G-extra, 10 repeated configurations; exact 26.4"
+6f Paper text,b1 under traffic: configurations repeated on a second node,4 / 4,4 / 4,match,neighbor / same GPU
+6f Paper text,b1 under traffic: largest p95 difference between the two nodes (ms),1.3,1.3,match,job E against job G (neighbor) and G-extra (same GPU)

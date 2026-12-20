@@ -1,0 +1,42 @@
+{
+  "name": "resident_float16_b8_interleave",
+  "config": {
+    "mode": "resident",
+    "dtype": "float16",
+    "attn": "sdpa",
+    "seed": 0,
+    "workload": {
+      "batch_size": 8,
+      "n_prompts": 8,
+      "n_tokens": 128,
+      "order": "interleave"
+    },
+    "offload": null,
+    "deterministic": true
+  },
+  "summary": {
+    "steps": 256,
+    "latency_ms_mean": 625.3899386210833,
+    "latency_ms_p50": 630.9700533747673,
+    "latency_ms_p95": 660.137658007443,
+    "latency_ms_p99": 670.1870101504028,
+    "total_s": 160.09982428699732
+  },
+  "env": {
+    "torch": "2.6.0+cu124",
+    "transformers": "4.57.6",
+    "python": "3.13.0",
+    "host": "gpu-11-1",
+    "slurm_job": "11147322",
+    "slurm_array_task": "3",
+    "cuda_visible_devices": "3",
+    "gpu": "Tesla V100-PCIE-32GB",
+    "gpu_mem_gb": 31.7,
+    "cuda": "12.4",
+    "model": "allenai/OLMoE-1B-7B-0924",
+    "revision": "6d84c48581ece794365f2b8e9cfb043c68ade9c5"
+  },
+  "reference": null,
+  "trace_predictions": true,
+  "gpu_peak_mem_gb": 13.050932884216309
+}

@@ -1,0 +1,78 @@
+node: gpu-11-3  job: 11227352_2  CUDA_VISIBLE_DEVICES: 0,1,2,3
+venv:    ../venvs/cosc738-offload
+HF_HOME: ../hf_cache
+node state (start) -> results/contention_11227352/b1_blocked/node_state_start.txt
+## jobs on this node
+       JOBID       USER         NAME   ST       TIME TRES_PER_NODE
+  11227352_2 user       cosc738-cont    R       0:01 gres:gpu:4
+## GPUs
+index, utilization.gpu [%], memory.used [MiB], pstate
+0, 0 %, 1 MiB, P0
+1, 0 %, 1 MiB, P0
+2, 1 %, 1 MiB, P0
+3, 0 %, 1 MiB, P0
+## GPU processes
+
+=== 22:06:11 python scripts/record_hardware.py --out results/contention_11227352/b1_blocked/hardware.json
+wrote results/contention_11227352/b1_blocked/hardware.json
+our GPU: visible 0; neighbor for the load: visible 1 (no other visible GPU )
+node state (none) -> results/contention_11227352/b1_blocked/node_state_none.txt
+## jobs on this node
+       JOBID       USER         NAME   ST       TIME TRES_PER_NODE
+  11227352_2 user       cosc738-cont    R       0:22 gres:gpu:4
+## GPUs
+index, utilization.gpu [%], memory.used [MiB], pstate
+0, 0 %, 1 MiB, P0
+1, 0 %, 1 MiB, P0
+2, 1 %, 1 MiB, P0
+3, 0 %, 1 MiB, P0
+## GPU processes
+
+=== 22:06:28 python scripts/bench_pcie.py --out results/contention_11227352/b1_blocked/none/pcie.json
+expert_fp16  pinned=True   H2D  12.34 GB/s (  1.020 ms)  D2H  13.15 GB/s
+expert_fp16  pinned=False  H2D   5.16 GB/s (  2.438 ms)  D2H   4.87 GB/s
+expert_fp32  pinned=True   H2D  12.37 GB/s (  2.035 ms)  D2H  13.17 GB/s
+expert_fp32  pinned=False  H2D   5.17 GB/s (  4.868 ms)  D2H   4.93 GB/s
+64MiB        pinned=True   H2D  12.38 GB/s (  5.421 ms)  D2H  13.18 GB/s
+64MiB        pinned=False  H2D   5.14 GB/s ( 13.061 ms)  D2H   4.94 GB/s
+256MiB       pinned=True   H2D  12.39 GB/s ( 21.673 ms)  D2H  13.18 GB/s
+256MiB       pinned=False  H2D   5.17 GB/s ( 51.971 ms)  D2H   5.06 GB/s
+1GiB         pinned=True   H2D  12.39 GB/s ( 86.675 ms)  D2H  13.18 GB/s
+1GiB         pinned=False  H2D   5.18 GB/s (207.408 ms)  D2H   5.07 GB/s
+overlap torch.float16  copy 8.16 ms, matmul 13.04 ms, both 13.08 ms -> 1.00
+overlap torch.float32  copy 16.29 ms, matmul 20.66 ms, both 20.83 ms -> 0.99
+wrote results/contention_11227352/b1_blocked/none/pcie.json
+
+=== 22:06:52 python scripts/run_offload.py --mode offload --dtype float16 --batch-size 1 --order blocked --n-prompts 8 --n-tokens 128 --reference results/sweep_11147322/b1_blocked/ref.pt --track-link --out-dir results/contention_11227352/b1_blocked/none --slots 16 --prefetch-budget 0,8 --prefetch-min-score 0,0.03 --transfer-fraction 0,1
+device cuda  Tesla V100-PCIE-32GB  torch 2.6.0+cu124  transformers 4.57.6  code 5bb9b4f4fc4e082f (git None)
+5 configurations, 0 already done
+engine ready in 15 s; expert 12.00 MiB, 16 layers x 64 experts on host
+offload_float16_b1_blocked_lru_s16_pf0                  p50   135.21 ms  p95   139.66 ms  miss 0.488  exact YES
+offload_float16_b1_blocked_lru_s16_pf8_k8_g0            p50   143.75 ms  p95   171.81 ms  miss 0.123  pf_acc 0.818  exact YES
+offload_float16_b1_blocked_lru_s16_pf8_k8_g0_tb1        p50   144.95 ms  p95   148.89 ms  miss 0.124  pf_acc 0.819  exact YES
+offload_float16_b1_blocked_lru_s16_pf8_k8_g0.03         p50   143.84 ms  p95   147.21 ms  miss 0.193  pf_acc 0.935  exact YES
+offload_float16_b1_blocked_lru_s16_pf8_k8_g0.03_tb1     p50   144.47 ms  p95   148.07 ms  miss 0.193  pf_acc 0.935  exact YES
+node state (end) -> results/contention_11227352/b1_blocked/node_state_end.txt
+## jobs on this node
+       JOBID       USER         NAME   ST       TIME TRES_PER_NODE
+  11227352_2 user       cosc738-cont    R      26:20 gres:gpu:4
+## GPUs
+index, utilization.gpu [%], memory.used [MiB], pstate
+0, 0 %, 1 MiB, P0
+1, 1 %, 1 MiB, P0
+2, 0 %, 1 MiB, P0
+3, 0 %, 1 MiB, P0
+## GPU processes
+
+=== summary
+--- none
+run                                                        exact   miss pf_acc   p50 ms   p95 ms cacheGB peakGB
+offload_float16_b1_blocked_lru_s16_pf0                       YES  0.488      -   135.21   139.66    3.00    3.9
+offload_float16_b1_blocked_lru_s16_pf8_k8_g0.03              YES  0.193  0.935   143.84   147.21    3.00    3.9
+offload_float16_b1_blocked_lru_s16_pf8_k8_g0.03_tb1          YES  0.193  0.935   144.47   148.07    3.00    3.9
+offload_float16_b1_blocked_lru_s16_pf8_k8_g0                 YES  0.123  0.818   143.75   171.81    3.00    3.9
+offload_float16_b1_blocked_lru_s16_pf8_k8_g0_tb1             YES  0.124  0.819   144.95   148.89    3.00    3.9
+
+5 runs; exact-match failures: 0
+wrote results/contention_11227352/b1_blocked/none/summary.csv
+failed steps: 0

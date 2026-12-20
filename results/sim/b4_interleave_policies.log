@@ -1,0 +1,25 @@
+trace results\sweep_11147322\b4_interleave\trace.npz: 512 steps, batch 4; 22 configurations
+policy  slots  pf  gate oracle guard   miss pf_acc wasted/step induced  MB/step  idle   sec
+lru        16   0  0.00  False False  0.648      -        0.00       0   3174.1     -   0.3
+lru        16   8  0.00  False False  0.557  0.986        1.16   19045   3692.8  0.00   0.8
+lru        16   8  0.00  False  True  0.497  0.986        1.12    4957   3361.4  0.00   0.8
+lru        16   8  0.03  False False  0.623  1.000        0.00    6157   3336.9  0.38   0.8
+lru        16   8  0.03m False False  0.561  0.993        0.51   18593   3674.8  0.00   0.8
+lru        16   8  0.03  False  True  0.599  1.000        0.00    1031   3217.9  0.39   0.7
+lru        16   8  0.03m False  True  0.501  0.993        0.50    4728   3348.6  0.00   0.8
+lru        16   8  0.04  False False  0.637  1.000        0.00    2901   3249.4  0.62   0.7
+lru        16   8  0.04m False False  0.569  0.998        0.14   17350   3634.7  0.00   0.8
+lru        16   8  0.04  False  True  0.626  1.000        0.00     449   3194.7  0.62   0.9
+lru        16   8  0.04m False  True  0.511  0.998        0.14    4088   3325.8  0.00   0.7
+lru        32   0  0.00  False False  0.337      -        0.00       0   1650.8     -   0.4
+lru        32   8  0.00  False False  0.283  0.978        0.71    5072   1777.1  0.00   0.5
+lru        32   8  0.00  False  True  0.266  0.978        0.71    1438   1692.9  0.00   0.5
+lru        32   8  0.03  False False  0.322  1.000        0.00    1538   1686.0  0.52   0.4
+lru        32   8  0.03m False False  0.285  0.990        0.31    4917   1768.1  0.01   0.6
+lru        32   8  0.03  False  True  0.316  1.000        0.00     270   1656.7  0.52   0.5
+lru        32   8  0.03m False  True  0.268  0.990        0.31    1350   1685.5  0.01   0.5
+lru        32   8  0.04  False False  0.330  1.000        0.00     747   1667.8  0.67   0.5
+lru        32   8  0.04m False False  0.289  0.997        0.10    4541   1757.4  0.03   0.5
+lru        32   8  0.04  False  True  0.327  1.000        0.00     125   1653.3  0.67   0.5
+lru        32   8  0.04m False  True  0.273  0.997        0.10    1168   1679.5  0.03   0.5
+wrote results\sim\b4_interleave_policies.csv

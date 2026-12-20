@@ -1,0 +1,5 @@
+node: gpu-11-3
+repo: .
+job:  10704846
+pip upgraded
+-------requirements installed, now starting torch

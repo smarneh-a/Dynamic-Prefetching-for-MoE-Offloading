@@ -1,0 +1,105 @@
+=== results/abstention_11920538/b1_neighbor/none  (trace results/sweep_11147322/b1_interleave/trace.npz)
+trace results\sweep_11147322\b1_interleave\trace.npz: 2048 steps, workload {'batch_size': 1, 'n_prompts': 8, 'n_tokens': 128, 'order': 'interleave'}
+  match offload_float16_b1_interleave_lru_s16_pf0  (misses 127847, prefetch 0)
+  match offload_float16_b1_interleave_lru_s16_pf8_k8_g0.03max  (misses 50615, prefetch 85529)
+  match offload_float16_b1_interleave_lru_s16_pf8_k8_g0.03max_cg  (misses 49262, prefetch 85520)
+  skip offload_float16_b1_interleave_lru_s16_pf8_k8_g0.03max_tb1: transfer-budget decisions depend on measured timing
+  skip offload_float16_b1_interleave_lru_s16_pf8_k8_g0.03max_tb1_cg: transfer-budget decisions depend on measured timing
+  skip offload_float16_b1_interleave_lru_s16_pf8_k8_g0.03max_tb1d: transfer-budget decisions depend on measured timing
+  skip offload_float16_b1_interleave_lru_s16_pf8_k8_g0.03max_tb1d_cg: transfer-budget decisions depend on measured timing
+  match offload_float16_b1_interleave_lru_s16_pf8_k8_g0  (misses 32300, prefetch 120276)
+
+4 runs reproduced exactly, 0 differ
+exit 0
+=== results/abstention_11920538/b1_neighbor/neighbor  (trace results/sweep_11147322/b1_interleave/trace.npz)
+trace results\sweep_11147322\b1_interleave\trace.npz: 2048 steps, workload {'batch_size': 1, 'n_prompts': 8, 'n_tokens': 128, 'order': 'interleave'}
+  match offload_float16_b1_interleave_lru_s16_pf0  (misses 127847, prefetch 0)
+  match offload_float16_b1_interleave_lru_s16_pf8_k8_g0.03max  (misses 50615, prefetch 85529)
+  match offload_float16_b1_interleave_lru_s16_pf8_k8_g0.03max_cg  (misses 49262, prefetch 85520)
+  skip offload_float16_b1_interleave_lru_s16_pf8_k8_g0.03max_tb1: transfer-budget decisions depend on measured timing
+  skip offload_float16_b1_interleave_lru_s16_pf8_k8_g0.03max_tb1_cg: transfer-budget decisions depend on measured timing
+  skip offload_float16_b1_interleave_lru_s16_pf8_k8_g0.03max_tb1d: transfer-budget decisions depend on measured timing
+  skip offload_float16_b1_interleave_lru_s16_pf8_k8_g0.03max_tb1d_cg: transfer-budget decisions depend on measured timing
+  match offload_float16_b1_interleave_lru_s16_pf8_k8_g0  (misses 32300, prefetch 120276)
+
+4 runs reproduced exactly, 0 differ
+exit 0
+=== results/abstention_11920538/b1_burst/burst  (trace results/sweep_11147322/b1_interleave/trace.npz)
+trace results\sweep_11147322\b1_interleave\trace.npz: 2048 steps, workload {'batch_size': 1, 'n_prompts': 8, 'n_tokens': 128, 'order': 'interleave'}
+  match offload_float16_b1_interleave_lru_s16_pf0  (misses 127847, prefetch 0)
+  match offload_float16_b1_interleave_lru_s16_pf8_k8_g0.03max  (misses 50615, prefetch 85529)
+  match offload_float16_b1_interleave_lru_s16_pf8_k8_g0.03max_cg  (misses 49262, prefetch 85520)
+  skip offload_float16_b1_interleave_lru_s16_pf8_k8_g0.03max_tb1: transfer-budget decisions depend on measured timing
+  skip offload_float16_b1_interleave_lru_s16_pf8_k8_g0.03max_tb1_cg: transfer-budget decisions depend on measured timing
+  skip offload_float16_b1_interleave_lru_s16_pf8_k8_g0.03max_tb1d: transfer-budget decisions depend on measured timing
+  skip offload_float16_b1_interleave_lru_s16_pf8_k8_g0.03max_tb1d_cg: transfer-budget decisions depend on measured timing
+  match offload_float16_b1_interleave_lru_s16_pf8_k8_g0  (misses 32300, prefetch 120276)
+
+4 runs reproduced exactly, 0 differ
+exit 0
+=== results/abstention_11920538/b4_neighbor/none  (trace results/sweep_11147322/b4_interleave/trace.npz)
+trace results\sweep_11147322\b4_interleave\trace.npz: 512 steps, workload {'batch_size': 4, 'n_prompts': 8, 'n_tokens': 128, 'order': 'interleave'}
+  match offload_float16_b4_interleave_lru_s16_pf0  (misses 135429, prefetch 0)
+  match offload_float16_b4_interleave_lru_s16_pf8_k8_g0.03max  (misses 117210, prefetch 39580)
+  DIFF  offload_float16_b4_interleave_lru_s16_pf8_k8_g0.03max_cg: hits gpu 104305 sim 104306, misses gpu 104740 sim 104739, demand_bytes gpu 1317934202880 sim 1317921619968, prefetch_issued gpu 38137 sim 38136, prefetch_bytes gpu 479874514944 sim 479861932032, prefetch_used gpu 37880 sim 37879
+  skip offload_float16_b4_interleave_lru_s16_pf8_k8_g0.03max_tb1: transfer-budget decisions depend on measured timing
+  skip offload_float16_b4_interleave_lru_s16_pf8_k8_g0.03max_tb1_cg: transfer-budget decisions depend on measured timing
+  skip offload_float16_b4_interleave_lru_s16_pf8_k8_g0.03max_tb1d: transfer-budget decisions depend on measured timing
+  skip offload_float16_b4_interleave_lru_s16_pf8_k8_g0.03max_tb1d_cg: transfer-budget decisions depend on measured timing
+  match offload_float16_b4_interleave_lru_s16_pf8_k8_g0  (misses 116524, prefetch 41037)
+
+3 runs reproduced exactly, 1 differ
+exit 0
+=== results/abstention_11920538/b4_neighbor/neighbor  (trace results/sweep_11147322/b4_interleave/trace.npz)
+trace results\sweep_11147322\b4_interleave\trace.npz: 512 steps, workload {'batch_size': 4, 'n_prompts': 8, 'n_tokens': 128, 'order': 'interleave'}
+  match offload_float16_b4_interleave_lru_s16_pf0  (misses 135429, prefetch 0)
+  match offload_float16_b4_interleave_lru_s16_pf8_k8_g0.03max  (misses 117210, prefetch 39580)
+  DIFF  offload_float16_b4_interleave_lru_s16_pf8_k8_g0.03max_cg: hits gpu 104305 sim 104306, misses gpu 104740 sim 104739, demand_bytes gpu 1317934202880 sim 1317921619968, prefetch_issued gpu 38137 sim 38136, prefetch_bytes gpu 479874514944 sim 479861932032, prefetch_used gpu 37880 sim 37879
+  skip offload_float16_b4_interleave_lru_s16_pf8_k8_g0.03max_tb1: transfer-budget decisions depend on measured timing
+  skip offload_float16_b4_interleave_lru_s16_pf8_k8_g0.03max_tb1_cg: transfer-budget decisions depend on measured timing
+  skip offload_float16_b4_interleave_lru_s16_pf8_k8_g0.03max_tb1d: transfer-budget decisions depend on measured timing
+  skip offload_float16_b4_interleave_lru_s16_pf8_k8_g0.03max_tb1d_cg: transfer-budget decisions depend on measured timing
+  match offload_float16_b4_interleave_lru_s16_pf8_k8_g0  (misses 116524, prefetch 41037)
+
+3 runs reproduced exactly, 1 differ
+exit 0
+=== results/abstention_11920895/b1_code_shift/none  (trace results/abstention_11920895/b1_code_shift/trace.npz)
+trace results\abstention_11920895\b1_code_shift\trace.npz: 2048 steps, workload {'batch_size': 1, 'n_prompts': 8, 'n_tokens': 128, 'order': 'interleave', 'domains': ['wikitext', 'code']}
+  match offload_float16_b1_interleave_wikitext-code_lru_s16_pf0  (misses 106422, prefetch 0)
+  match offload_float16_b1_interleave_wikitext-code_lru_s16_pf8_k8_g0.03max  (misses 48303, prefetch 66209)
+  skip offload_float16_b1_interleave_wikitext-code_lru_s16_pf8_k8_g0.03max_tb1d: transfer-budget decisions depend on measured timing
+  skip offload_float16_b1_interleave_wikitext-code_lru_s16_pf8_k8_g0.03max_tb1d_cg: transfer-budget decisions depend on measured timing
+  match offload_float16_b1_interleave_wikitext-code_lru_s16_pf8_k8_g0  (misses 31687, prefetch 99543)
+
+3 runs reproduced exactly, 0 differ
+exit 0
+=== results/abstention_11920895/b1_code_shift/neighbor  (trace results/abstention_11920895/b1_code_shift/trace.npz)
+trace results\abstention_11920895\b1_code_shift\trace.npz: 2048 steps, workload {'batch_size': 1, 'n_prompts': 8, 'n_tokens': 128, 'order': 'interleave', 'domains': ['wikitext', 'code']}
+  match offload_float16_b1_interleave_wikitext-code_lru_s16_pf0  (misses 106422, prefetch 0)
+  match offload_float16_b1_interleave_wikitext-code_lru_s16_pf8_k8_g0.03max  (misses 48303, prefetch 66209)
+  skip offload_float16_b1_interleave_wikitext-code_lru_s16_pf8_k8_g0.03max_tb1d: transfer-budget decisions depend on measured timing
+  skip offload_float16_b1_interleave_wikitext-code_lru_s16_pf8_k8_g0.03max_tb1d_cg: transfer-budget decisions depend on measured timing
+  match offload_float16_b1_interleave_wikitext-code_lru_s16_pf8_k8_g0  (misses 31687, prefetch 99543)
+
+3 runs reproduced exactly, 0 differ
+exit 0
+=== results/abstention_11927833/b1_code_shift/none  (trace results/abstention_11927833/b1_code_shift/trace.npz)
+trace results\abstention_11927833\b1_code_shift\trace.npz: 2048 steps, workload {'batch_size': 1, 'n_prompts': 8, 'n_tokens': 128, 'order': 'interleave', 'domains': ['wikitext', 'code']}
+  match offload_float16_b1_interleave_wikitext-code_lru_s16_pf0  (misses 106422, prefetch 0)
+  match offload_float16_b1_interleave_wikitext-code_lru_s16_pf8_k8_g0.03max  (misses 48303, prefetch 66209)
+  skip offload_float16_b1_interleave_wikitext-code_lru_s16_pf8_k8_g0.03max_tb1d: transfer-budget decisions depend on measured timing
+  skip offload_float16_b1_interleave_wikitext-code_lru_s16_pf8_k8_g0.03max_tb1d_cg: transfer-budget decisions depend on measured timing
+  match offload_float16_b1_interleave_wikitext-code_lru_s16_pf8_k8_g0  (misses 31687, prefetch 99543)
+
+3 runs reproduced exactly, 0 differ
+exit 0
+=== results/abstention_11927833/b1_code_shift/neighbor  (trace results/abstention_11927833/b1_code_shift/trace.npz)
+trace results\abstention_11927833\b1_code_shift\trace.npz: 2048 steps, workload {'batch_size': 1, 'n_prompts': 8, 'n_tokens': 128, 'order': 'interleave', 'domains': ['wikitext', 'code']}
+  match offload_float16_b1_interleave_wikitext-code_lru_s16_pf0  (misses 106422, prefetch 0)
+  match offload_float16_b1_interleave_wikitext-code_lru_s16_pf8_k8_g0.03max  (misses 48303, prefetch 66209)
+  skip offload_float16_b1_interleave_wikitext-code_lru_s16_pf8_k8_g0.03max_tb1d: transfer-budget decisions depend on measured timing
+  skip offload_float16_b1_interleave_wikitext-code_lru_s16_pf8_k8_g0.03max_tb1d_cg: transfer-budget decisions depend on measured timing
+  match offload_float16_b1_interleave_wikitext-code_lru_s16_pf8_k8_g0  (misses 31687, prefetch 99543)
+
+3 runs reproduced exactly, 0 differ
+exit 0

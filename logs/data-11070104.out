@@ -1,0 +1,16 @@
+node: cn-108-5  job: 11070104
+venv:    ../venvs/cosc738-offload
+HF_HOME: ../hf_cache
+--- free space where the model will be stored ---
+Filesystem      Size  Used Avail Use% Mounted on
+dpc.nfs:/home   4.9P   13T  4.9P   1% /home
+downloading allenai/OLMoE-1B-7B-0924 @ 6d84c48581ece794365f2b8e9cfb043c68ade9c5
+model snapshot: ../hf_cache/hub/models--allenai--OLMoE-1B-7B-0924/snapshots/6d84c48581ece794365f2b8e9cfb043c68ade9c5
+building wikitext prompts
+  wrote 32 x 256 tokens to data/prompts/wikitext.jsonl
+building fineweb prompts
+  wrote 32 x 256 tokens to data/prompts/fineweb.jsonl
+manifest: data/prompts/manifest.json
+--- model cache size ---
+14G	../hf_cache
+data preparation finished

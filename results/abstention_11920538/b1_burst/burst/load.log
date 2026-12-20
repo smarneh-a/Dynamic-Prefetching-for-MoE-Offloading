@@ -1,0 +1,212 @@
+phase on 1796728162.506
+ready: copying 64 MB chunks to cuda:1, bursts 20 s on / 20 s off
+phase off 1796728182.508
+      40 s    4.76 GB/s
+phase on 1796728202.506
+phase off 1796728222.510
+      80 s    6.04 GB/s
+phase on 1796728242.507
+phase off 1796728262.509
+     120 s    3.85 GB/s
+phase on 1796728282.507
+phase off 1796728302.510
+     160 s    3.93 GB/s
+phase on 1796728322.507
+phase off 1796728342.512
+     200 s    4.07 GB/s
+phase on 1796728362.507
+phase off 1796728382.514
+     240 s    4.08 GB/s
+phase on 1796728402.507
+phase off 1796728422.514
+     280 s    3.89 GB/s
+phase on 1796728442.507
+phase off 1796728462.512
+     320 s    3.99 GB/s
+phase on 1796728482.507
+phase off 1796728502.510
+     360 s    3.85 GB/s
+phase on 1796728522.508
+phase off 1796728542.509
+     400 s    3.94 GB/s
+phase on 1796728562.508
+phase off 1796728582.517
+     440 s    3.58 GB/s
+phase on 1796728602.508
+phase off 1796728622.516
+     480 s    3.79 GB/s
+phase on 1796728642.508
+phase off 1796728662.512
+     520 s    3.68 GB/s
+phase on 1796728682.508
+phase off 1796728702.510
+     560 s    3.72 GB/s
+phase on 1796728722.508
+phase off 1796728742.511
+     600 s    3.61 GB/s
+phase on 1796728762.508
+phase off 1796728782.513
+     640 s    3.60 GB/s
+phase on 1796728802.508
+phase off 1796728822.510
+     680 s    3.61 GB/s
+phase on 1796728842.509
+phase off 1796728862.509
+     720 s    3.70 GB/s
+phase on 1796728882.509
+phase off 1796728902.510
+     760 s    4.99 GB/s
+phase on 1796728922.509
+phase off 1796728942.515
+     800 s    3.82 GB/s
+phase on 1796728962.509
+phase off 1796728982.518
+     840 s    3.74 GB/s
+phase on 1796729002.509
+phase off 1796729022.518
+     880 s    3.79 GB/s
+phase on 1796729042.509
+phase off 1796729062.510
+     920 s    3.72 GB/s
+phase on 1796729082.509
+phase off 1796729102.515
+     960 s    3.81 GB/s
+phase on 1796729122.510
+phase off 1796729142.513
+    1000 s    3.77 GB/s
+phase on 1796729162.510
+phase off 1796729182.512
+    1040 s    3.78 GB/s
+phase on 1796729202.510
+phase off 1796729222.512
+    1080 s    3.81 GB/s
+phase on 1796729242.510
+phase off 1796729262.510
+    1120 s    3.93 GB/s
+phase on 1796729282.510
+phase off 1796729302.511
+    1160 s    3.71 GB/s
+phase on 1796729322.510
+phase off 1796729342.516
+    1200 s    3.88 GB/s
+phase on 1796729362.511
+phase off 1796729382.512
+    1240 s    3.98 GB/s
+phase on 1796729402.511
+phase off 1796729422.522
+    1280 s    4.02 GB/s
+phase on 1796729442.512
+phase off 1796729462.512
+    1320 s    3.82 GB/s
+phase on 1796729482.512
+phase off 1796729502.515
+    1360 s    3.95 GB/s
+phase on 1796729522.512
+phase off 1796729542.521
+    1400 s    3.74 GB/s
+phase on 1796729562.512
+phase off 1796729582.514
+    1440 s    3.90 GB/s
+phase on 1796729602.512
+phase off 1796729622.520
+    1480 s    3.77 GB/s
+phase on 1796729642.512
+phase off 1796729662.517
+    1520 s    3.77 GB/s
+phase on 1796729682.512
+phase off 1796729702.515
+    1560 s    3.92 GB/s
+phase on 1796729722.513
+phase off 1796729742.514
+    1600 s    3.78 GB/s
+phase on 1796729762.513
+phase off 1796729782.513
+    1640 s    3.84 GB/s
+phase on 1796729802.517
+phase off 1796729822.522
+    1680 s    3.77 GB/s
+phase on 1796729842.517
+phase off 1796729862.523
+    1720 s    3.83 GB/s
+phase on 1796729882.517
+phase off 1796729902.522
+    1760 s    3.84 GB/s
+phase on 1796729922.517
+phase off 1796729942.522
+    1800 s    3.95 GB/s
+phase on 1796729962.517
+phase off 1796729982.519
+    1840 s    3.76 GB/s
+phase on 1796730002.517
+phase off 1796730022.517
+    1880 s    3.84 GB/s
+phase on 1796730042.518
+phase off 1796730062.525
+    1920 s    3.98 GB/s
+phase on 1796730082.518
+phase off 1796730102.519
+    1960 s    4.01 GB/s
+phase on 1796730122.518
+phase off 1796730142.525
+    2000 s    3.85 GB/s
+phase on 1796730162.518
+phase off 1796730182.521
+    2040 s    3.94 GB/s
+phase on 1796730202.518
+phase off 1796730222.521
+    2080 s    3.82 GB/s
+phase on 1796730242.518
+phase off 1796730262.519
+    2120 s    3.86 GB/s
+phase on 1796730282.518
+phase off 1796730302.525
+    2160 s    3.90 GB/s
+phase on 1796730322.519
+phase off 1796730342.519
+    2200 s    4.02 GB/s
+phase on 1796730362.519
+phase off 1796730382.523
+    2240 s    4.01 GB/s
+phase on 1796730402.519
+phase off 1796730422.520
+    2280 s    3.96 GB/s
+phase on 1796730442.519
+phase off 1796730462.523
+    2320 s    3.96 GB/s
+phase on 1796730482.519
+phase off 1796730502.524
+    2360 s    3.91 GB/s
+phase on 1796730522.519
+phase off 1796730542.526
+    2400 s    3.94 GB/s
+phase on 1796730562.519
+phase off 1796730582.526
+    2440 s    3.99 GB/s
+phase on 1796730602.519
+phase off 1796730622.526
+    2480 s    4.06 GB/s
+phase on 1796730642.520
+phase off 1796730662.527
+    2520 s    3.92 GB/s
+phase on 1796730682.520
+phase off 1796730702.527
+    2560 s    3.95 GB/s
+phase on 1796730722.520
+phase off 1796730742.527
+    2600 s    4.10 GB/s
+phase on 1796730762.520
+phase off 1796730782.525
+    2640 s    4.09 GB/s
+phase on 1796730802.520
+phase off 1796730822.521
+    2680 s    3.95 GB/s
+phase on 1796730842.520
+phase off 1796730862.522
+    2720 s    4.10 GB/s
+phase on 1796730882.520
+phase off 1796730902.526
+    2760 s    3.92 GB/s
+phase on 1796730922.521
+phase off 1796730942.525
+    2796 s    4.59 GB/s
+stopped after 2796 s: 10253.6 GiB copied, 3.94 GB/s average

@@ -1,0 +1,30 @@
+# Wed Nov 25 15:55:21 +04 2026  node gpu-10-3
+## jobs on this node
+       JOBID       USER         NAME   ST       TIME TRES_PER_NODE
+  11153668_0 user       cosc738-timi    R       0:01 gres:gpu:1
+## GPUs
+index, utilization.gpu [%], memory.used [MiB], pstate
+0, 0 %, 1 MiB, P0
+1, 1 %, 1 MiB, P0
+## GPU processes
+gpu_uuid, pid, process_name, used_gpu_memory [MiB]
+## topology
+	[4mGPU0	GPU1	NIC0	CPU Affinity	NUMA Affinity	GPU NUMA ID[0m
+GPU0	 X 	SYS	SYS	0-25	0		N/A
+GPU1	SYS	 X 	NODE	26-51	1		N/A
+NIC0	SYS	NODE	 X 				
+
+Legend:
+
+  X    = Self
+  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)
+  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node
+  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)
+  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)
+  PIX  = Connection traversing at most a single PCIe bridge
+  NV#  = Connection traversing a bonded set of # NVLinks
+
+NIC Legend:
+
+  NIC0: mlx5_0
+

@@ -1,0 +1,241 @@
+{
+  "trace": "results\\sweep_11147322\\b8_interleave\\trace.npz",
+  "budget": 8,
+  "topk": 8,
+  "curve": [
+    {
+      "gate": 0.0,
+      "precision": 0.996484375,
+      "recall": 0.2029986936252893,
+      "prefetch_per_layer": 8.0
+    },
+    {
+      "gate": 0.01,
+      "precision": 0.9978212777368104,
+      "recall": 0.1974084708784541,
+      "prefetch_per_layer": 7.769270833333334
+    },
+    {
+      "gate": 0.02,
+      "precision": 0.9990764421710713,
+      "recall": 0.09325658658213914,
+      "prefetch_per_layer": 3.665625
+    },
+    {
+      "gate": 0.03,
+      "precision": 0.9997844827586206,
+      "recall": 0.03076280346686649,
+      "prefetch_per_layer": 1.2083333333333333
+    },
+    {
+      "gate": 0.04,
+      "precision": 0.9993425378040762,
+      "recall": 0.0100796424379472,
+      "prefetch_per_layer": 0.39609375
+    },
+    {
+      "gate": 0.05,
+      "precision": 1.0,
+      "recall": 0.003534506196990696,
+      "prefetch_per_layer": 0.13880208333333333
+    },
+    {
+      "gate": 0.06,
+      "precision": 1.0,
+      "recall": 0.0014323702411819707,
+      "prefetch_per_layer": 0.05625
+    },
+    {
+      "gate": 0.07,
+      "precision": 1.0,
+      "recall": 0.0006100836212441727,
+      "prefetch_per_layer": 0.023958333333333335
+    },
+    {
+      "gate": 0.08,
+      "precision": 1.0,
+      "recall": 0.00036472390400466844,
+      "prefetch_per_layer": 0.014322916666666666
+    },
+    {
+      "gate": 0.09,
+      "precision": 1.0,
+      "recall": 0.00024535971723950423,
+      "prefetch_per_layer": 0.009635416666666667
+    },
+    {
+      "gate": 0.1,
+      "precision": 1.0,
+      "recall": 0.0001923089675660979,
+      "prefetch_per_layer": 0.007552083333333333
+    },
+    {
+      "gate": 0.11,
+      "precision": 1.0,
+      "recall": 0.00015915224902021897,
+      "prefetch_per_layer": 0.00625
+    },
+    {
+      "gate": 0.12,
+      "precision": 1.0,
+      "recall": 0.0001326268741835158,
+      "prefetch_per_layer": 0.005208333333333333
+    },
+    {
+      "gate": 0.13,
+      "precision": 1.0,
+      "recall": 0.0001326268741835158,
+      "prefetch_per_layer": 0.005208333333333333
+    },
+    {
+      "gate": 0.14,
+      "precision": 1.0,
+      "recall": 0.00011936418676516422,
+      "prefetch_per_layer": 0.0046875
+    },
+    {
+      "gate": 0.15,
+      "precision": 1.0,
+      "recall": 0.00011936418676516422,
+      "prefetch_per_layer": 0.0046875
+    },
+    {
+      "gate": 0.16,
+      "precision": 1.0,
+      "recall": 0.00011936418676516422,
+      "prefetch_per_layer": 0.0046875
+    },
+    {
+      "gate": 0.17,
+      "precision": 1.0,
+      "recall": 0.00011936418676516422,
+      "prefetch_per_layer": 0.0046875
+    },
+    {
+      "gate": 0.18,
+      "precision": 1.0,
+      "recall": 0.00011936418676516422,
+      "prefetch_per_layer": 0.0046875
+    },
+    {
+      "gate": 0.19,
+      "precision": 1.0,
+      "recall": 0.00011936418676516422,
+      "prefetch_per_layer": 0.0046875
+    },
+    {
+      "gate": 0.2,
+      "precision": 1.0,
+      "recall": 0.00011936418676516422,
+      "prefetch_per_layer": 0.0046875
+    },
+    {
+      "gate": 0.21,
+      "precision": 1.0,
+      "recall": 0.00011936418676516422,
+      "prefetch_per_layer": 0.0046875
+    },
+    {
+      "gate": 0.22,
+      "precision": 1.0,
+      "recall": 0.00011936418676516422,
+      "prefetch_per_layer": 0.0046875
+    },
+    {
+      "gate": 0.23,
+      "precision": 1.0,
+      "recall": 0.00011936418676516422,
+      "prefetch_per_layer": 0.0046875
+    },
+    {
+      "gate": 0.24,
+      "precision": 1.0,
+      "recall": 0.00011936418676516422,
+      "prefetch_per_layer": 0.0046875
+    },
+    {
+      "gate": 0.25,
+      "precision": 1.0,
+      "recall": 0.00011936418676516422,
+      "prefetch_per_layer": 0.0046875
+    },
+    {
+      "gate": 0.26,
+      "precision": 1.0,
+      "recall": 0.00011936418676516422,
+      "prefetch_per_layer": 0.0046875
+    },
+    {
+      "gate": 0.27,
+      "precision": 1.0,
+      "recall": 0.00011936418676516422,
+      "prefetch_per_layer": 0.0046875
+    },
+    {
+      "gate": 0.28,
+      "precision": 1.0,
+      "recall": 0.00011936418676516422,
+      "prefetch_per_layer": 0.0046875
+    },
+    {
+      "gate": 0.29,
+      "precision": 1.0,
+      "recall": 0.00011936418676516422,
+      "prefetch_per_layer": 0.0046875
+    },
+    {
+      "gate": 0.3,
+      "precision": 1.0,
+      "recall": 0.00011936418676516422,
+      "prefetch_per_layer": 0.0046875
+    }
+  ],
+  "per_layer_precision": [
+    0.96142578125,
+    0.99462890625,
+    0.99755859375,
+    1.0,
+    1.0,
+    0.9990234375,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.99951171875,
+    1.0,
+    0.9990234375,
+    1.0,
+    0.99609375
+  ],
+  "per_layer_recall": [
+    0.19048079713649996,
+    0.19728813559322034,
+    0.20025485198980592,
+    0.20337636544190665,
+    0.20451368084681446,
+    0.20643729189789123,
+    0.20855397148676172,
+    0.2068269036558271,
+    0.2021119115760387,
+    0.20339656371039824,
+    0.20443423549385797,
+    0.20382165605095542,
+    0.1991628540835199,
+    0.2037608198189235,
+    0.2118160107984633
+  ],
+  "per_domain": {
+    "fineweb": {
+      "precision": 0.9969401041666667,
+      "recall": 0.20059472346668764
+    },
+    "wikitext": {
+      "precision": 0.9960286458333333,
+      "recall": 0.20546326264756046
+    }
+  },
+  "suggested_gates": {
+    "0.8": 0.0,
+    "0.9": 0.0
+  }
+}

@@ -1,0 +1,3 @@
+# Keep files byte-identical so the recorded SHA-256 sums stay valid
+* -text
+results/profile_11076325/trace_resident.json filter=lfs diff=lfs merge=lfs -text

@@ -1,0 +1,12 @@
+{
+  "hostname": "gpu-11-1",
+  "platform": "Linux-4.18.0-372.9.1.el8.x86_64-x86_64-with-glibc2.28",
+  "python": "3.13.0",
+  "cpu": "x86_64",
+  "cpu_count": 52,
+  "slurm_job_id": "10707113",
+  "slurm_node": "gpu-11-1",
+  "torch": null,
+  "nvidia_smi": "Tesla V100-PCIE-32GB, 560.35.03, 3, 16\nTesla V100-PCIE-32GB, 560.35.03, 3, 16\nTesla V100-PCIE-32GB, 560.35.03, 3, 16\nTesla V100-PCIE-32GB, 560.35.03, 3, 16",
+  "host_mem_total_gb": 658.94
+}

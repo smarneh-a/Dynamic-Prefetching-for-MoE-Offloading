@@ -1,0 +1,73 @@
+
+== results\abstention_11920538\b1_burst\burst  (b1, 16 slots, traffic burst; p50/p95 differences in ms, 95% paired CI)
+  policy                     p50     p95   miss   MB/st  idle              vs none p95            vs always p95  verdict
+  none                     139.9   204.3  0.488     749     -                        -    -21.0 [ -30.1, -11.6]  
+  gate(max)                149.4   206.7  0.193     798  0.07     +2.4 [  -7.5, +12.5]    -18.6 [ -24.9, -11.0]  neutral
+  gate(max)+CB             149.6   202.6  0.188     790  0.07     -1.8 [  -7.0,  +3.8]    -22.8 [ -31.8, -12.6]  neutral
+  gate(max)+TB             151.4   205.1  0.230     790  0.08     +0.7 [  -8.3, +10.7]    -20.3 [ -24.5, -14.0]  neutral
+  gate(max)+TB+CB          149.9   200.2  0.220     783  0.08     -4.1 [  -8.3,  +0.8]    -25.1 [ -32.8, -15.7]  neutral
+  gate(max)+TBd            149.2   214.0  0.304     779  0.34     +9.7 [  +0.1, +20.5]    -11.3 [ -14.8,  -6.6]  harms
+  gate(max)+TBd+CB         149.3   209.6  0.294     775  0.32     +5.2 [  +0.2, +10.9]    -15.8 [ -25.3,  -5.0]  harms
+  always                   148.7   225.3  0.123     894  0.00    +21.0 [ +11.6, +30.1]                        -  harms
+
+== results\abstention_11920538\b1_neighbor\neighbor  (b1, 16 slots, traffic neighbor; p50/p95 differences in ms, 95% paired CI)
+  policy                     p50     p95   miss   MB/st  idle              vs none p95            vs always p95  verdict
+  none                     162.6   221.1  0.488     749     -                        -    -16.8 [ -20.5, -14.2]  
+  gate(max)                166.2   219.9  0.193     798  0.07     -1.2 [  -2.9,  +1.0]    -18.0 [ -20.5, -15.9]  neutral
+  gate(max)+CB             166.2   217.5  0.188     790  0.07     -3.7 [  -5.3,  -1.6]    -20.5 [ -23.2, -18.2]  helps
+  gate(max)+TB             165.2   216.0  0.268     782  0.10     -5.1 [  -7.0,  -3.6]    -21.9 [ -25.1, -19.9]  helps
+  gate(max)+TB+CB          165.0   214.3  0.263     776  0.10     -6.8 [  -8.3,  -5.0]    -23.6 [ -26.7, -21.3]  helps
+  gate(max)+TBd            169.8   227.0  0.442     757  0.69     +5.8 [  +5.0,  +7.2]    -11.0 [ -14.3,  -8.3]  harms
+  gate(max)+TBd+CB         169.9   227.0  0.439     755  0.68     +5.9 [  +5.0,  +7.2]    -10.9 [ -14.4,  -8.2]  harms
+  always                   175.0   238.0  0.123     894  0.00    +16.8 [ +14.2, +20.5]                        -  harms
+
+== results\abstention_11920538\b1_neighbor\none  (b1, 16 slots, traffic none; p50/p95 differences in ms, 95% paired CI)
+  policy                     p50     p95   miss   MB/st  idle              vs none p95            vs always p95  verdict
+  none                     137.8   142.9  0.488     749     -                        -     -7.2 [  -8.1, +12.8]  
+  gate(max)                144.3   148.3  0.193     798  0.07     +5.4 [ -14.3,  +7.0]     -1.8 [  -2.4,  -0.3]  neutral
+  gate(max)+CB             144.6   148.1  0.188     790  0.07     +5.1 [ -14.9,  +6.2]     -2.1 [  -2.6,  -1.2]  neutral
+  gate(max)+TB             144.7   148.9  0.193     798  0.07     +5.9 [ -14.0,  +8.1]     -1.3 [  -2.1,  +0.9]  neutral
+  gate(max)+TB+CB          145.4   174.0  0.188     790  0.07    +31.1 [  +6.8, +32.5]    +23.9 [  -0.1, +24.9]  harms
+  gate(max)+TBd            144.9   172.2  0.195     797  0.07    +29.3 [  +5.1, +31.4]    +22.1 [  -1.2, +24.1]  harms
+  gate(max)+TBd+CB         145.4   172.9  0.189     789  0.07    +29.9 [  +6.2, +31.8]    +22.7 [  -0.6, +24.3]  harms
+  always                   146.6   150.1  0.123     894  0.00     +7.2 [ -12.8,  +8.1]                        -  neutral
+
+== results\abstention_11920538\b4_neighbor\neighbor  (b4, 16 slots, traffic neighbor; p50/p95 differences in ms, 95% paired CI)
+  policy                     p50     p95   miss   MB/st  idle              vs none p95            vs always p95  verdict
+  none                     585.5   677.7  0.648    3174     -                        -    -60.7 [ -68.2, -48.1]  
+  gate(max)                644.7   738.1  0.561    3675  0.00    +60.4 [ +46.8, +68.0]     -0.3 [  -5.4,  +4.3]  harms
+  gate(max)+CB             591.4   677.6  0.501    3349  0.00     -0.1 [  -8.7,  +6.9]    -60.8 [ -66.5, -52.1]  neutral
+  gate(max)+TB             644.8   739.7  0.562    3671  0.00    +62.0 [ +46.4, +68.0]     +1.4 [  -5.5,  +4.0]  harms
+  gate(max)+TB+CB          590.4   679.0  0.502    3346  0.00     +1.3 [  -7.3,  +7.9]    -59.3 [ -65.8, -51.1]  neutral
+  gate(max)+TBd            593.2   684.3  0.648    3175  1.00     +6.6 [  +5.9,  +8.4]    -54.0 [ -61.4, -41.0]  harms
+  gate(max)+TBd+CB         592.9   684.9  0.648    3175  1.00     +7.2 [  +6.1,  +8.4]    -53.5 [ -61.2, -40.7]  harms
+  always                   646.8   738.4  0.557    3693  0.00    +60.7 [ +48.1, +68.2]                        -  harms
+
+== results\abstention_11920538\b4_neighbor\none  (b4, 16 slots, traffic none; p50/p95 differences in ms, 95% paired CI)
+  policy                     p50     p95   miss   MB/st  idle              vs none p95            vs always p95  verdict
+  none                     366.4   414.9  0.648    3174     -                        -     +3.9 [ -13.0, +30.1]  
+  gate(max)                402.4   445.5  0.561    3675  0.00    +30.6 [  +4.0, +52.4]    +34.5 [ +29.4, +47.3]  harms
+  gate(max)+CB             399.4   441.7  0.501    3349  0.00    +26.8 [  -1.5, +46.9]    +30.7 [ +24.7, +40.3]  neutral
+  gate(max)+TB             400.4   438.6  0.561    3675  0.00    +23.7 [  -2.3, +41.5]    +27.6 [ +24.9, +31.3]  neutral
+  gate(max)+TB+CB          398.2   437.5  0.501    3349  0.00    +22.6 [  -3.7, +39.5]    +26.5 [ +23.2, +28.6]  neutral
+  gate(max)+TBd            399.9   440.2  0.562    3671  0.01    +25.3 [  -0.9, +42.3]    +29.2 [ +25.9, +31.5]  neutral
+  gate(max)+TBd+CB         402.1   449.5  0.502    3347  0.00    +34.5 [ +16.5, +57.0]    +38.4 [ +26.8, +71.4]  harms
+  always                   373.7   411.0  0.557    3693  0.00     -3.9 [ -30.1, +13.0]                        -  neutral
+
+== results\abstention_11920895\b1_code_shift\neighbor  (b1, 16 slots, traffic neighbor; p50/p95 differences in ms, 95% paired CI)
+  policy                     p50     p95   miss   MB/st  idle              vs none p95            vs always p95  verdict
+  none                     139.3   143.5  0.406     624     -                        -     -8.6 [  -8.9,  -8.2]  
+  gate(max)                143.4   147.3  0.184     671  0.13     +3.8 [  +3.5,  +4.1]     -4.8 [  -5.0,  -4.5]  harms
+  gate(max)+TBd            145.1   149.3  0.185     671  0.13     +5.8 [  +5.4,  +6.1]     -2.8 [  -3.2,  -2.5]  harms
+  gate(max)+TBd+CB         145.6   149.3  0.180     664  0.13     +5.8 [  +5.5,  +6.1]     -2.7 [  -3.0,  -2.5]  harms
+  always                   148.0   152.1  0.121     769  0.00     +8.6 [  +8.2,  +8.9]                        -  harms
+
+== results\abstention_11920895\b1_code_shift\none  (b1, 16 slots, traffic none; p50/p95 differences in ms, 95% paired CI)
+  policy                     p50     p95   miss   MB/st  idle              vs none p95            vs always p95  verdict
+  none                     136.1   141.0  0.406     624     -                        -    -15.9 [ -31.3,  -7.4]  
+  gate(max)                146.4   150.1  0.184     671  0.13     +9.1 [  +6.9,  +9.9]     -6.8 [ -22.1,  +1.2]  harms
+  gate(max)+TBd            145.8   149.6  0.185     671  0.13     +8.6 [  +6.4,  +9.4]     -7.2 [ -22.5,  +0.7]  harms
+  gate(max)+TBd+CB         145.9   150.0  0.180     664  0.13     +9.0 [  +6.9,  +9.9]     -6.9 [ -22.2,  +1.1]  harms
+  always                   144.4   156.9  0.121     769  0.00    +15.9 [  +7.4, +31.3]                        -  harms
+
+wrote results\analysis\harm_map_G.csv (50 runs)

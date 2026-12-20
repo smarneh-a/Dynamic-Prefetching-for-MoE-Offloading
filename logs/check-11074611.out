@@ -1,0 +1,29 @@
+node: gpu-11-3  job: 11074611  CUDA_VISIBLE_DEVICES: 3
+venv:    ../venvs/cosc738-offload
+HF_HOME: ../hf_cache
+
+=== 13:20:59 python scripts/record_hardware.py --out results/check_11074611/hardware.json
+wrote results/check_11074611/hardware.json
+
+=== 13:21:03 python scripts/bench_pcie.py --out results/check_11074611/pcie.json
+expert_fp16  pinned=True   H2D  12.31 GB/s (  1.023 ms)  D2H  13.14 GB/s
+expert_fp16  pinned=False  H2D   5.17 GB/s (  2.432 ms)  D2H   4.25 GB/s
+expert_fp32  pinned=True   H2D  12.33 GB/s (  2.041 ms)  D2H  13.15 GB/s
+expert_fp32  pinned=False  H2D   5.09 GB/s (  4.941 ms)  D2H   4.29 GB/s
+64MiB        pinned=True   H2D  12.34 GB/s (  5.436 ms)  D2H  13.16 GB/s
+64MiB        pinned=False  H2D   5.16 GB/s ( 13.018 ms)  D2H   4.32 GB/s
+256MiB       pinned=True   H2D  12.35 GB/s ( 21.732 ms)  D2H  13.15 GB/s
+256MiB       pinned=False  H2D   5.18 GB/s ( 51.823 ms)  D2H   4.30 GB/s
+1GiB         pinned=True   H2D  12.34 GB/s ( 87.044 ms)  D2H  13.15 GB/s
+1GiB         pinned=False  H2D   5.19 GB/s (206.734 ms)  D2H   4.40 GB/s
+overlap torch.float16  copy 8.21 ms, matmul 13.42 ms, both 13.50 ms -> 0.99
+overlap torch.float32  copy 16.35 ms, matmul 21.35 ms, both 21.28 ms -> 1.00
+wrote results/check_11074611/pcie.json
+
+=== 13:21:23 python -m pytest -q tests
+................................                                         [100%]
+32 passed in 19.72s
+
+=== 13:21:45 python scripts/run_offload.py --mode resident --dtype float16 --batch-size 1 --n-prompts 4 --n-tokens 64 --out-dir results/check_11074611 --save-reference results/check_11074611/ref_float16_b1.pt
+device cuda  Tesla V100-PCIE-32GB  torch 2.6.0+cu124  transformers 4.57.6
+model loaded in 9 s

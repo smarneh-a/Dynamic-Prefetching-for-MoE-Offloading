@@ -1,0 +1,691 @@
+{
+  "domain": "wiki2025",
+  "what": "English Wikipedia articles first created after the cutoff, formatted like WikiText-103 (raw)",
+  "built": "2026-12-05T10:38:07+00:00",
+  "tokenizer": {
+    "id": "allenai/OLMoE-1B-7B-0924",
+    "revision": "6d84c48581ece794365f2b8e9cfb043c68ade9c5"
+  },
+  "n": 32,
+  "length": 256,
+  "stream_tokens": 152307,
+  "chunk_offsets": [
+    0,
+    4759,
+    9518,
+    14277,
+    19036,
+    23795,
+    28554,
+    33313,
+    38072,
+    42831,
+    47590,
+    52349,
+    57108,
+    61867,
+    66626,
+    71385,
+    76144,
+    80903,
+    85662,
+    90421,
+    95180,
+    99939,
+    104698,
+    109457,
+    114216,
+    118975,
+    123734,
+    128493,
+    133252,
+    138011,
+    142770,
+    147529
+  ],
+  "selection": {
+    "start": "2025-01-01",
+    "end": "2026-11-30",
+    "cutoff": "2024-10-01",
+    "per_month": 3,
+    "max_log": 3000,
+    "min_bytes": 8000,
+    "min_words": 800,
+    "n": 32,
+    "length": 256,
+    "pause": 0.5
+  },
+  "rejected": {
+    "fewer than 800 words of text": 146,
+    "redirect": 3556,
+    "shorter than 8000 bytes": 498,
+    "first edit says the text was reused": 14,
+    "disambiguation": 22,
+    "first revision before the cutoff": 1,
+    "list": 17
+  },
+  "api_calls": 801,
+  "articles": [
+    {
+      "pageid": 78771159,
+      "title": "HD 73344",
+      "created": "2025-01-01T00:00:00Z",
+      "first_revid": 1266506809,
+      "first_comment": "Creating the first article of the year!",
+      "revid": 1374434969,
+      "words": 946
+    },
+    {
+      "pageid": 78771163,
+      "title": "2029 in public domain",
+      "created": "2025-01-01T00:00:18Z",
+      "first_revid": 1266506875,
+      "first_comment": "[[WP:AES|←]]Created page with '{{Short description|Overview of works entering public domain}} {{more citations needed|date=May 2023}}  When a work's [[copyright]] expires, it enters the [[public domain]]. The following is a list of creators whose works enter the public domain in 2029. Since laws [[L",
+      "revid": 1389275626,
+      "words": 1054
+    },
+    {
+      "pageid": 78771884,
+      "title": "2025 in reptile paleontology",
+      "created": "2025-01-01T00:33:39Z",
+      "first_revid": 1266513669,
+      "first_comment": "[[WP:AES|←]]Created page with '{{Year nav topic5|2025|reptile paleontology|archosaur paleontology|paleontology}} This '''catalog of [[fossil]] [[reptile]] research published in 2025''' includes a list of new [[taxa]]that were [[binomial nomenclature|described]] during the year 2025, as well as other",
+      "revid": 1380128022,
+      "words": 5523
+    },
+    {
+      "pageid": 79079791,
+      "title": "Air Satellite Flight 501",
+      "created": "2025-02-01T01:00:31Z",
+      "first_revid": 1273153120,
+      "first_comment": "[[WP:AES|←]]Created page with '{{short description|1998 aviation accident}} {{Use dmy dates|date=January 2025}} {{Infobox Aircraft accident |name             = Air Satellite Flight 501 |occurrence_type  = Accident |date             = 7 December 1998  |image            =  |caption          =  |site  ",
+      "revid": 1368763285,
+      "words": 2366
+    },
+    {
+      "pageid": 79080416,
+      "title": "Die Augen des Ole Brandis",
+      "created": "2025-02-01T02:47:25Z",
+      "first_revid": 1273167941,
+      "first_comment": "[[WP:AES|←]]Created page with '{{Infobox film | name          = Die Augen des Ole Brandis | director       = [[Stellan Rye]] | writer         = [[Hanns Heinz Ewers]] | starring       = {{ubl|[[Aleksandër Moisiu|Alexander Moissi]]|Lothar Körner|[[Grete Berger]]}} | cinematography = [[Guido Seeber]] |",
+      "revid": 1366150228,
+      "words": 1770
+    },
+    {
+      "pageid": 79080486,
+      "title": "Abraham Wallace",
+      "created": "2025-02-01T02:57:36Z",
+      "first_revid": 1273169104,
+      "first_comment": "[[WP:AES|←]]Created page with '      https://collections.slsa.sa.gov.au/resource/B+2997 Abraham Wallace 1875  Abraham Wallace (1828 – 27 April 1884), was a 19th century pioneer Australian pastoralist. Born in Offaly, Ireland, to Jeremiah and Anne Wallace, he emigrated with his family to Australia ab",
+      "revid": 1382769454,
+      "words": 1002
+    },
+    {
+      "pageid": 79353616,
+      "title": "Libidinal Types",
+      "created": "2025-03-01T00:15:50Z",
+      "first_revid": 1278191984,
+      "first_comment": "New starter page for this topic",
+      "revid": 1350229363,
+      "words": 926
+    },
+    {
+      "pageid": 79353684,
+      "title": "Economic Blackout",
+      "created": "2025-03-01T00:28:17Z",
+      "first_revid": 1278193628,
+      "first_comment": "Created article for ongoing economic consumer protests in the US",
+      "revid": 1380248369,
+      "words": 1121
+    },
+    {
+      "pageid": 79353787,
+      "title": "Timeline of the Islamic State (2025)",
+      "created": "2025-03-01T00:48:15Z",
+      "first_revid": 1278196380,
+      "first_comment": "[[WP:AES|←]]Created page with '{{short description|2025 ISIS-related events, including airstrikes and bombings}} {{About|ISIL-related events in 2025|other time periods|list of terrorist incidents linked to ISIL}} This is a timeline of [[Islamic State]] (ISIS)-related events that occurred in 2025.  =",
+      "revid": 1387438784,
+      "words": 8493
+    },
+    {
+      "pageid": 79602473,
+      "title": "United Engineering Center",
+      "created": "2025-04-01T03:47:36Z",
+      "first_revid": 1283376950,
+      "first_comment": "Created page for former building in Manhattan",
+      "revid": 1382323742,
+      "words": 1971
+    },
+    {
+      "pageid": 79602657,
+      "title": "Emily Mendenhall",
+      "created": "2025-04-01T04:19:47Z",
+      "first_revid": 1283379718,
+      "first_comment": "STARTED PAGE",
+      "revid": 1380664356,
+      "words": 970
+    },
+    {
+      "pageid": 79603257,
+      "title": "Charlesworth Reserve",
+      "created": "2025-04-01T06:59:47Z",
+      "first_revid": 1283394432,
+      "first_comment": "Crearting article",
+      "revid": 1363070059,
+      "words": 873
+    },
+    {
+      "pageid": 79846401,
+      "title": "Edwin G. Bates",
+      "created": "2025-05-01T00:09:25Z",
+      "first_revid": 1288178321,
+      "first_comment": "Created page.",
+      "revid": 1360477088,
+      "words": 874
+    },
+    {
+      "pageid": 79846873,
+      "title": "Stepan Hiha",
+      "created": "2025-05-01T01:04:14Z",
+      "first_revid": 1288184641,
+      "first_comment": "Article published",
+      "revid": 1376896302,
+      "words": 1140
+    },
+    {
+      "pageid": 79847045,
+      "title": "Dylan Goes Electric!",
+      "created": "2025-05-01T01:44:58Z",
+      "first_revid": 1288188790,
+      "first_comment": "Two book reviews under [[WP:NBOOKS]] = notable",
+      "revid": 1384506703,
+      "words": 843
+    },
+    {
+      "pageid": 81625001,
+      "title": "CIA (TV series)",
+      "created": "2025-11-17T23:27:55Z",
+      "first_revid": 1322753704,
+      "first_comment": "[[WP:AES|←]]Created page with ''''''CIA''''' is an American [[police procedural]] television series <!--created by [[Dick Wolf]] to air -->on [[CBS]] beginning February 23, 2026. The series is produced by [[Wolf Entertainment]], [[CBS Studios]] and [[Universal Television]], with [[Dick Wolf]], [[Nic",
+      "revid": 1388949105,
+      "words": 892
+    },
+    {
+      "pageid": 80107776,
+      "title": "Apataelurus",
+      "created": "2025-06-01T01:14:40Z",
+      "first_revid": 1293313758,
+      "first_comment": "I wrote the entire thing - created sections and used autotaxonomy to create a sidebar with all the information. Will be adding to paleoecology soon.",
+      "revid": 1388754225,
+      "words": 1763
+    },
+    {
+      "pageid": 80107868,
+      "title": "Fare zones of Zurich",
+      "created": "2025-06-01T01:33:39Z",
+      "first_revid": 1293315889,
+      "first_comment": "[[WP:AES|←]]Created page with 'The [[Public transport in Zurich|public transportation network of Zurich, Switzerland]], is divided into many fare zones.<ref>{{Cite web |title=Zones & Zoneplanes |url=https://www.zvv.ch/en/timetable-and-information/zone-map.html |access-date=2025-06-01 |website=www.zv",
+      "revid": 1389376117,
+      "words": 951
+    },
+    {
+      "pageid": 80327037,
+      "title": "Mark Charney",
+      "created": "2025-07-01T00:37:29Z",
+      "first_revid": 1298186433,
+      "first_comment": "playwright wikipedia creation",
+      "revid": 1387913053,
+      "words": 905
+    },
+    {
+      "pageid": 80281169,
+      "title": "Death of Juliana Marins",
+      "created": "2025-06-24T17:43:07Z",
+      "first_revid": 1297192193,
+      "first_comment": "[[WP:AES|←]]Created page with '{{Infobox person | name               = Juliana Marins | birth_date         = c. 1999 | birth_place        = Niterói, Rio de Janeiro, Brazil | death_date         = {{Death date and age|2025|06|24|1999}} | death_place        = Mount Rinjani, Lombok, Indonesia | national",
+      "revid": 1350499458,
+      "words": 929
+    },
+    {
+      "pageid": 80327395,
+      "title": "Burning of Solevu and Tye",
+      "created": "2025-07-01T02:05:43Z",
+      "first_revid": 1298197385,
+      "first_comment": "Created the Burning of Solevu and Tye article",
+      "revid": 1370607109,
+      "words": 1513
+    },
+    {
+      "pageid": 80590341,
+      "title": "Body Positive",
+      "created": "2025-08-01T00:25:18Z",
+      "first_revid": 1303609091,
+      "first_comment": "[[WP:AES|←]]Created page with '{{Infobox organization | name                    = Body Positive Inc. | full_name               =  | native_name             = <!-- organization's name in its local language --> | native_name_lang        = <!-- required ISO 639-1 code of the above native language --> |",
+      "revid": 1387507445,
+      "words": 1321
+    },
+    {
+      "pageid": 80591051,
+      "title": "Ed Rothstein",
+      "created": "2025-08-01T01:38:22Z",
+      "first_revid": 1303617900,
+      "first_comment": "create page a few hours early",
+      "revid": 1387889493,
+      "words": 908
+    },
+    {
+      "pageid": 80591092,
+      "title": "Clock Striker",
+      "created": "2025-08-01T01:48:23Z",
+      "first_revid": 1303618895,
+      "first_comment": "Creation",
+      "revid": 1388580707,
+      "words": 1039
+    },
+    {
+      "pageid": 80938888,
+      "title": "1998 South Carolina Amendment 4",
+      "created": "2025-09-01T00:56:39Z",
+      "first_revid": 1308881498,
+      "first_comment": "Creating article",
+      "revid": 1389338674,
+      "words": 1989
+    },
+    {
+      "pageid": 80938914,
+      "title": "Balloon Raid",
+      "created": "2025-09-01T01:01:28Z",
+      "first_revid": 1308882095,
+      "first_comment": "Create Balloon Raid protest page with references.",
+      "revid": 1381150443,
+      "words": 1252
+    },
+    {
+      "pageid": 80938983,
+      "title": "Yellowstone (franchise)",
+      "created": "2025-09-01T01:12:17Z",
+      "first_revid": 1308883573,
+      "first_comment": "Page created",
+      "revid": 1388612191,
+      "words": 2158
+    },
+    {
+      "pageid": 81228139,
+      "title": "Love the Questions",
+      "created": "2025-10-01T01:02:54Z",
+      "first_revid": 1314362992,
+      "first_comment": "[[WP:AES|←]]Redirected page to [[The Morning Show (American TV series)#ep44]]",
+      "revid": 1365351821,
+      "words": 922
+    },
+    {
+      "pageid": 81228303,
+      "title": "String Quartet No. 4 (Stenhammar)",
+      "created": "2025-10-01T01:36:05Z",
+      "first_revid": 1314367661,
+      "first_comment": "This is a newly created page. I will be adding more content over the coming days.",
+      "revid": 1376533405,
+      "words": 801
+    },
+    {
+      "pageid": 81228329,
+      "title": "A Bad Night (song)",
+      "created": "2025-10-01T01:41:04Z",
+      "first_revid": 1314368499,
+      "first_comment": "Created page.",
+      "revid": 1380313396,
+      "words": 1677
+    },
+    {
+      "pageid": 81482964,
+      "title": "We're No Angels (1993 film)",
+      "created": "2025-11-01T00:19:55Z",
+      "first_revid": 1319808858,
+      "first_comment": "Creating article.",
+      "revid": 1369749122,
+      "words": 1282
+    },
+    {
+      "pageid": 81482994,
+      "title": "We're No Angels 2",
+      "created": "2025-11-01T00:26:48Z",
+      "first_revid": 1319810125,
+      "first_comment": "Creating article.",
+      "revid": 1344894345,
+      "words": 1528
+    },
+    {
+      "pageid": 81483031,
+      "title": "Shin Abarenbō Shōgun",
+      "created": "2025-11-01T00:33:15Z",
+      "first_revid": 1319811049,
+      "first_comment": "Creating article.",
+      "revid": 1380543025,
+      "words": 2452
+    },
+    {
+      "pageid": 81729077,
+      "title": "Sunday Best (album)",
+      "created": "2025-12-01T00:02:09Z",
+      "first_revid": 1325057569,
+      "first_comment": "Creating article for upcoming article, gonna expand it on the next few days",
+      "revid": 1387240676,
+      "words": 1026
+    },
+    {
+      "pageid": 81729286,
+      "title": "1936–37 S.L. Benfica season",
+      "created": "2025-12-01T00:35:07Z",
+      "first_revid": 1325064902,
+      "first_comment": "[[WP:AES|←]]Created page with '{{Infobox football club season |club             = [[S.L. Benfica|Benfica]] |season           = 1936–37 |chrtitle         = President |chairman         = [[Vasco Rosa Ribeiro]] <br> <small>(until 4 November 1936)</small> <br> [[Manuel da Conceição Afonso]] |mgrtitle   ",
+      "revid": 1388519330,
+      "words": 928
+    },
+    {
+      "pageid": 81729580,
+      "title": "Davey Rich",
+      "created": "2025-12-01T01:45:44Z",
+      "first_revid": 1325076029,
+      "first_comment": "Brief summary",
+      "revid": 1387091422,
+      "words": 1601
+    },
+    {
+      "pageid": 82001505,
+      "title": "Lancashire Alliance",
+      "created": "2026-01-01T00:00:21Z",
+      "first_revid": 1330529061,
+      "first_comment": "[[WP:AES|←]]Created page with '{{Short description|Defunct football league in England}} {{Use dmy dates|date=January 2026}} {{Use British English|date=January 2026}} {{Infobox football tournament | name = Lancashire Alliance | region  = {{flag|Lancashire}} | founded  = [[1889–90 in English football|",
+      "revid": 1370149125,
+      "words": 968
+    },
+    {
+      "pageid": 82001652,
+      "title": "Anne Molson",
+      "created": "2026-01-01T00:22:49Z",
+      "first_revid": 1330532163,
+      "first_comment": "Creating article for Canadian philanthropist Anne Molson",
+      "revid": 1361807396,
+      "words": 844
+    },
+    {
+      "pageid": 82001895,
+      "title": "Holden Utility",
+      "created": "2026-01-01T00:58:01Z",
+      "first_revid": 1330538269,
+      "first_comment": "[[WP:AES|←]]Created page with '{{Short description|Australian coupe utility}} {{for|Holden Commodore-based utility vehicles built from 2000 to 2017|Holden Ute}} {{Use dmy dates|date=January 2026}} The Holden Utility was produced from 1951 to 2000, being replaced by the [[Holden Ute]].  ==First gener",
+      "revid": 1380841958,
+      "words": 923
+    },
+    {
+      "pageid": 82289306,
+      "title": "Kazimierz Mikołaj Michalkiewicz",
+      "created": "2026-02-01T00:10:12Z",
+      "first_revid": 1335928488,
+      "first_comment": "[[WP:AES|←]]Created page with '{{Infobox bishop  | honorific-prefix = The Most Reverend  | name             = Kazimierz Mikołaj Michalkiewicz  | title            = Titular Bishop of Thyatira  | image            = Kazimierz Mikołaj Michalkiewicz.png  | church           = [[Catholic Church]]  | archdi",
+      "revid": 1364489212,
+      "words": 825
+    },
+    {
+      "pageid": 82290870,
+      "title": "Samson (28 Days Later)",
+      "created": "2026-02-01T01:37:51Z",
+      "first_revid": 1335940845,
+      "first_comment": "Created article about fictional character",
+      "revid": 1380714725,
+      "words": 1040
+    },
+    {
+      "pageid": 82292089,
+      "title": "Shaheen (Tekken)",
+      "created": "2026-02-01T03:33:20Z",
+      "first_revid": 1335956655,
+      "first_comment": "Article creation (by the way, I'm surprised a redirect here didn't already exist beforehand)",
+      "revid": 1362680444,
+      "words": 816
+    },
+    {
+      "pageid": 82540035,
+      "title": "Radivoje Jovanović Bradonja",
+      "created": "2026-03-01T00:14:47Z",
+      "first_revid": 1341011171,
+      "first_comment": "[[WP:AES|←]]Created page with ''''Radivoje Jovanović Bradonja''' ({{lang-sr-Cyrl|Радивоје Јовановић Брадоња}}; 10 November 1918–22 June 2000) was a [[Yugoslav Partisans|Yugoslav Partisan]] leader. A skilled military organizer, he was a prominent figure in the 1941 defence of the [[Republic of Užice]",
+      "revid": 1367621642,
+      "words": 1169
+    },
+    {
+      "pageid": 82540115,
+      "title": "Harry Irvine (actor)",
+      "created": "2026-03-01T00:31:40Z",
+      "first_revid": 1341014329,
+      "first_comment": "Created article, omitting cites from introductory section as permitted by MOS",
+      "revid": 1389689131,
+      "words": 3326
+    },
+    {
+      "pageid": 82540129,
+      "title": "Lincoln School (West Plains, Missouri)",
+      "created": "2026-03-01T00:35:51Z",
+      "first_revid": 1341015258,
+      "first_comment": "Start article.",
+      "revid": 1373479440,
+      "words": 1367
+    },
+    {
+      "pageid": 82842516,
+      "title": "Richie Scarlet",
+      "created": "2026-04-01T00:08:48Z",
+      "first_revid": 1346464381,
+      "first_comment": "created article based on sandbox design, under constrauction",
+      "revid": 1386582960,
+      "words": 816
+    },
+    {
+      "pageid": 82842618,
+      "title": "2015 Taite Music Prize",
+      "created": "2026-04-01T00:24:05Z",
+      "first_revid": 1346466860,
+      "first_comment": "New article, yay",
+      "revid": 1387505899,
+      "words": 868
+    },
+    {
+      "pageid": 82842795,
+      "title": "Alfredo Linares",
+      "created": "2026-04-01T00:56:28Z",
+      "first_revid": 1346471092,
+      "first_comment": "new idea",
+      "revid": 1376968131,
+      "words": 973
+    },
+    {
+      "pageid": 83077522,
+      "title": "Diraq",
+      "created": "2026-05-01T01:23:32Z",
+      "first_revid": 1351934043,
+      "first_comment": "Created a wikipedia page on the quantum computing company Diraq.",
+      "revid": 1379552710,
+      "words": 1006
+    },
+    {
+      "pageid": 83077725,
+      "title": "SS Geiser (1881)",
+      "created": "2026-05-01T02:10:41Z",
+      "first_revid": 1351940153,
+      "first_comment": "[[WP:AES|←]]Created page with '{{other ships|SS Geiser}} {{Infobox ship |infobox_caption= |section1={{Infobox ship/image  |image=Geiser (Schiff).jpg  |image_caption=  }} |section2={{Infobox ship/career  |hide_header=  |flag={{shipboxflag|Denmark}}  |name={{flagicon|Denmark}} ''Geiser''  |namesake=  ",
+      "revid": 1362460433,
+      "words": 949
+    },
+    {
+      "pageid": 83077931,
+      "title": "Killing of Mene Ogidi",
+      "created": "2026-05-01T02:52:20Z",
+      "first_revid": 1351947283,
+      "first_comment": "Creating new article",
+      "revid": 1377655879,
+      "words": 1331
+    },
+    {
+      "pageid": 83318611,
+      "title": "Maria Kindberg",
+      "created": "2026-06-01T00:18:03Z",
+      "first_revid": 1357142632,
+      "first_comment": "new article",
+      "revid": 1370217756,
+      "words": 1298
+    },
+    {
+      "pageid": 83318945,
+      "title": "LGBTQ history in Iceland",
+      "created": "2026-06-01T01:11:44Z",
+      "first_revid": 1357149789,
+      "first_comment": "[[WP:AES|←]]Created page with '[[File:Reykjavík Gay Pride Kicks Off (6025859733).jpg|thumb|Participants in the parade, [[Reykjavik Pride]], took in 2011.]] The history of the [[Lesbian, gay, bisexual and transgender social movements|Lesbian, Gay, Bisexual and Transgender]] (LGBT) people in Iceland d",
+      "revid": 1372592569,
+      "words": 907
+    },
+    {
+      "pageid": 83319660,
+      "title": "Gertie de S. Wentworth-James",
+      "created": "2026-06-01T02:50:00Z",
+      "first_revid": 1357165043,
+      "first_comment": "For WikiProject Women in Red: Created article for G. D. S. Wentworth-James, 20th century romance novelist",
+      "revid": 1381173471,
+      "words": 2211
+    },
+    {
+      "pageid": 82716860,
+      "title": "2026 California Proposition 40",
+      "created": "2026-03-18T07:04:24Z",
+      "first_revid": 1344090972,
+      "first_comment": "-- Draft creation using the [[WP:Article wizard]] -- create",
+      "revid": 1389630601,
+      "words": 2674
+    },
+    {
+      "pageid": 83590550,
+      "title": "Mujahid Bani Mufleh",
+      "created": "2026-07-01T01:44:18Z",
+      "first_revid": 1361954249,
+      "first_comment": "🇵🇸🇵🇸🇵🇸",
+      "revid": 1373688167,
+      "words": 1663
+    },
+    {
+      "pageid": 83591049,
+      "title": "Mirza Agus",
+      "created": "2026-07-01T03:44:48Z",
+      "first_revid": 1361967395,
+      "first_comment": "[[WP:AES|←]]Created page with ''''Mirza Agus''' (born 15 January 1969) is an Indonesian military officer who is currently serving as the commander of the ''Kodam'' (military regional command) XII/Merdeka, covering the province of North Sulawesi and Gorontalo. Prior to his current appointment, Mirza ",
+      "revid": 1389698063,
+      "words": 950
+    },
+    {
+      "pageid": 83836925,
+      "title": "Mythspeaker",
+      "created": "2026-08-01T01:10:19Z",
+      "first_revid": 1367105536,
+      "first_comment": "article created",
+      "revid": 1379292767,
+      "words": 1523
+    },
+    {
+      "pageid": 83836956,
+      "title": "Why Did Europe Conquer the World",
+      "created": "2026-08-01T01:16:52Z",
+      "first_revid": 1367106509,
+      "first_comment": "notable military history book by American history Philip T. Hoffman",
+      "revid": 1385652262,
+      "words": 2110
+    },
+    {
+      "pageid": 83837359,
+      "title": "Al-Nour al-Qubba",
+      "created": "2026-08-01T02:48:06Z",
+      "first_revid": 1367119082,
+      "first_comment": "created article",
+      "revid": 1382142778,
+      "words": 1560
+    },
+    {
+      "pageid": 84112046,
+      "title": "Park-Monument of the Bulgarian-Soviet Friendship",
+      "created": "2026-09-01T02:24:56Z",
+      "first_revid": 1372518693,
+      "first_comment": "New article",
+      "revid": 1379035164,
+      "words": 930
+    },
+    {
+      "pageid": 84112230,
+      "title": "Fly Me to the Moon (Neon Genesis Evangelion)",
+      "created": "2026-09-01T03:08:56Z",
+      "first_revid": 1372527117,
+      "first_comment": "Creating this. Work in progress.",
+      "revid": 1385709117,
+      "words": 2787
+    },
+    {
+      "pageid": 84112494,
+      "title": "Carlyto Lassa",
+      "created": "2026-09-01T03:56:05Z",
+      "first_revid": 1372535876,
+      "first_comment": "start stub, more to come",
+      "revid": 1386423744,
+      "words": 1115
+    },
+    {
+      "pageid": 84379094,
+      "title": "Timeline of the James Buchanan presidency",
+      "created": "2026-10-01T01:22:04Z",
+      "first_revid": 1377765444,
+      "first_comment": "creating timeline",
+      "revid": 1377969377,
+      "words": 3086
+    },
+    {
+      "pageid": 84379492,
+      "title": "Falling (2026 film)",
+      "created": "2026-10-01T02:14:16Z",
+      "first_revid": 1377775832,
+      "first_comment": "[[WP:AES|←]]Created page with '{{Infobox film | director       = {{Plainlist| * Colin Krisel * James Krisel }} | writer         = {{Plainlist| * Colin Krisel * James Krisel }} | producer       = {{Plainlist| * Mike Karz * William Bindley * Lena Roklin * Matt Luber * Piers Tempest }} | starring      ",
+      "revid": 1388819992,
+      "words": 912
+    },
+    {
+      "pageid": 84379738,
+      "title": "Kangaroo steamer",
+      "created": "2026-10-01T03:03:03Z",
+      "first_revid": 1377785137,
+      "first_comment": "Cr",
+      "revid": 1378820056,
+      "words": 822
+    },
+    {
+      "pageid": 84667266,
+      "title": "A Single Spark Can Start a Prairie Fire",
+      "created": "2026-11-01T00:34:21Z",
+      "first_revid": 1383103624,
+      "first_comment": "[[WP:AES|←]]Created page with '{{Short description|1930 quotation from a letter by Mao Zedong}} {{italic title}} {{Use dmy dates|date=November 2026}} '''''A Single Spark Can Start a Prairie Fire''''' ({{zh|s=星星之火，可以燎原|p=Xīngxīng zhī huǒ, kěyǐ liáoyuán}}) is a letter written by [[Mao Zedong]] on 5 Ja",
+      "revid": 1388620757,
+      "words": 1424
+    },
+    {
+      "pageid": 84667280,
+      "title": "Richard P. Cipro",
+      "created": "2026-11-01T00:37:48Z",
+      "first_revid": 1383104084,
+      "first_comment": "[[WP:AES|←]]Created page with '{{Short description|US Army brigadier general}} {{Infobox military person | name                = Richard P. Cipro | image               = Richard P. Cipro (US Army brigadier general) 2.jpg | alt                 = 2026 color head and shoulders photo of Brigadier Genera",
+      "revid": 1383642632,
+      "words": 1217
+    },
+    {
+      "pageid": 84667365,
+      "title": "Mostra do Filme Livre",
+      "created": "2026-11-01T00:54:03Z",
+      "first_revid": 1383106649,
+      "first_comment": "Creation",
+      "revid": 1384671873,
+      "words": 2967
+    }
+  ]
+}

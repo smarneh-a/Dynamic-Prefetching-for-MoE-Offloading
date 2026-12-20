@@ -1,0 +1,36 @@
+node: gpu-10-1  job: 11151093_0  CUDA_VISIBLE_DEVICES: 1
+venv:    ../venvs/cosc738-offload
+HF_HOME: ../hf_cache
+
+=== 14:48:19 gated prefetch, gates 0.03,0.04, slots 16,32
+device cuda  Tesla V100-PCIE-32GB  torch 2.6.0+cu124  transformers 4.57.6
+4 configurations, 0 already done
+engine ready in 28 s; expert 12.00 MiB, 16 layers x 64 experts on host
+offload_float16_b1_interleave_lru_s16_pf8_k8_g0.03      p50   142.08 ms  p95   145.03 ms  miss 0.193  pf_acc 0.935  exact YES
+offload_float16_b1_interleave_lru_s16_pf8_k8_g0.04      p50   142.19 ms  p95   144.73 ms  miss 0.285  pf_acc 0.985  exact YES
+offload_float16_b1_interleave_lru_s32_pf8_k8_g0.03      p50   140.14 ms  p95   142.87 ms  miss 0.104  pf_acc 0.926  exact YES
+offload_float16_b1_interleave_lru_s32_pf8_k8_g0.04      p50   140.15 ms  p95   142.81 ms  miss 0.150  pf_acc 0.983  exact YES
+
+=== summary
+run                                                        exact   miss pf_acc   p50 ms   p95 ms cacheGB peakGB
+offload_float16_b1_interleave_lfu_s16_pf0                    YES  0.482      -   136.59   158.59    3.00    3.9
+offload_float16_b1_interleave_lfu_s32_pf0                    YES  0.254      -   130.21   132.48    6.00    6.9
+offload_float16_b1_interleave_lfu_s8_pf0                     YES  0.633      -   169.87   225.05    1.50    2.4
+offload_float16_b1_interleave_lru_s16_pf0                    YES  0.488      -   144.16   186.05    3.00    3.9
+offload_float16_b1_interleave_lru_s16_pf4_k8_g0              YES  0.294  0.965   139.03   141.68    3.00    3.9
+offload_float16_b1_interleave_lru_s16_pf8_k8_g0.03           YES  0.193  0.935   142.08   145.03    3.00    3.9
+offload_float16_b1_interleave_lru_s16_pf8_k8_g0.04           YES  0.285  0.985   142.19   144.73    3.00    3.9
+offload_float16_b1_interleave_lru_s16_pf8_k8_g0              YES  0.123  0.818   139.95   169.57    3.00    3.9
+offload_float16_b1_interleave_lru_s16_pf8_k8_g0_oracle       YES  0.036  1.000   135.97   138.39    3.00    3.9
+offload_float16_b1_interleave_lru_s32_pf0                    YES  0.247      -   131.29   139.01    6.00    6.9
+offload_float16_b1_interleave_lru_s32_pf4_k8_g0              YES  0.153  0.957   138.15   152.89    6.00    6.9
+offload_float16_b1_interleave_lru_s32_pf8_k8_g0.03           YES  0.104  0.926   140.14   142.87    6.00    6.9
+offload_float16_b1_interleave_lru_s32_pf8_k8_g0.04           YES  0.150  0.983   140.15   142.81    6.00    6.9
+offload_float16_b1_interleave_lru_s32_pf8_k8_g0              YES  0.067  0.797   138.23   158.81    6.00    6.9
+offload_float16_b1_interleave_lru_s32_pf8_k8_g0_oracle       YES  0.020  1.000   133.92   136.25    6.00    6.9
+offload_float16_b1_interleave_lru_s64_pf0_preload            YES  0.000      -   130.94   131.77   12.00   12.9
+offload_float16_b1_interleave_lru_s8_pf0                     YES  0.633      -   182.37   235.85    1.50    2.4
+resident_float16_b1_interleave                                 -      -      -   290.82   292.35     all   12.9
+
+18 runs; exact-match failures: 0
+wrote results/sweep_11147322/b1_interleave/summary.csv

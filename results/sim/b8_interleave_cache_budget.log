@@ -1,0 +1,24 @@
+trace results\sweep_11147322\b8_interleave\trace.npz: 256 steps, batch 8; 21 configurations
+policy  slots  pf  gate oracle guard   miss pf_acc wasted/step induced  MB/step  idle   sec
+lru         8   0  0.00  False False  0.853      -        0.00       0   6429.5     -   0.2
+lru         8   8  0.00  False False  0.801  0.996        0.41   17844   7291.7  0.00   0.4
+lru         8   8  0.00   True False  0.800  1.000        0.00   19236   7344.0  0.00   0.5
+lru         8   8  0.00  False  True  0.809  0.996        0.14    1803   6532.5  0.06   0.5
+lru         8   8  0.00   True  True  0.800  1.000        0.00       0   6433.4  0.08   0.6
+lru         8   8  0.03  False False  0.846  1.000        0.00    2768   6563.8  0.56   0.5
+lru         8   8  0.03  False  True  0.839  1.000        0.00     339   6447.8  0.59   0.6
+lru        16   0  0.00  False False  0.708      -        0.00       0   5336.4     -   0.7
+lru        16   8  0.00  False False  0.667  0.996        0.36   14935   6100.7  0.00   0.7
+lru        16   8  0.00   True False  0.663  1.000        0.00   16217   6137.8  0.00   0.7
+lru        16   8  0.00  False  True  0.629  0.995        0.31    3132   5551.5  0.00   0.7
+lru        16   8  0.00   True  True  0.609  1.000        0.00       0   5377.5  0.00   0.6
+lru        16   8  0.03  False False  0.702  1.000        0.00    2229   5451.8  0.59   0.7
+lru        16   8  0.03  False  True  0.692  1.000        0.00     358   5365.9  0.60   0.7
+lru        32   0  0.00  False False  0.411      -        0.00       0   3101.8     -   0.6
+lru        32   8  0.00  False False  0.393  0.994        0.27    7718   3486.4  0.00   0.7
+lru        32   8  0.00   True False  0.391  1.000        0.00    9263   3557.2  0.00   0.7
+lru        32   8  0.00  False  True  0.359  0.994        0.27    2150   3225.1  0.00   0.6
+lru        32   8  0.00   True  True  0.334  1.000        0.00       0   3123.0  0.00   0.6
+lru        32   8  0.03  False False  0.409  0.999        0.00    1136   3157.7  0.67   0.6
+lru        32   8  0.03  False  True  0.403  0.999        0.00     208   3115.5  0.68   0.6
+wrote results\sim\b8_interleave_cache_budget.csv

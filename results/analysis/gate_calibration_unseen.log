@@ -1,0 +1,41 @@
+results\trace_11147313\trace_b1_full.npz, results\unseen_11926974\trace_wiki2025_b1_full.npz: 24576 steps; calibration = prompts >= 8 (18432 steps), evaluation = first 8 prompts x 128 tokens (3072 steps), budget 8
+
+1. Held out: gate chosen on the calibration prompts, applied to the evaluation prompts
+  target 0.90: gate 0.03  calibration precision 0.948  ->  evaluation all 0.945 (5.96/layer)  fineweb 0.948 (5.92/layer)  wiki2025 0.943 (6.04/layer)  wikitext 0.945 (5.90/layer)
+  target 0.95: gate 0.04  calibration precision 0.988  ->  evaluation all 0.987 (4.09/layer)  fineweb 0.987 (4.10/layer)  wiki2025 0.986 (4.15/layer)  wikitext 0.988 (4.02/layer)
+  used gate 0.03: calib_all 0.948/0.693/5.85  eval_all 0.945/0.704/5.96  calib_fineweb 0.948/0.691/5.83  eval_fineweb 0.948/0.702/5.92  calib_wiki2025 0.948/0.692/5.84  eval_wiki2025 0.943/0.712/6.04  calib_wikitext 0.947/0.697/5.89  eval_wikitext 0.945/0.698/5.90   (precision/recall/per layer)
+  used gate 0.04: calib_all 0.988/0.491/3.98  eval_all 0.987/0.505/4.09  calib_fineweb 0.987/0.492/3.99  eval_fineweb 0.987/0.506/4.10  calib_wiki2025 0.989/0.488/3.95  eval_wiki2025 0.986/0.512/4.15  calib_wikitext 0.988/0.494/4.00  eval_wikitext 0.988/0.496/4.02   (precision/recall/per layer)
+
+2. Cross domain: gate chosen on one domain's calibration prompts
+  target 0.90, calibrated on fineweb  : gate 0.03  ->  fineweb precision 0.948 (5.92/layer)  wiki2025 precision 0.943 (6.04/layer)  wikitext precision 0.945 (5.90/layer)
+  target 0.90, calibrated on wiki2025 : gate 0.03  ->  fineweb precision 0.948 (5.92/layer)  wiki2025 precision 0.943 (6.04/layer)  wikitext precision 0.945 (5.90/layer)
+  target 0.90, calibrated on wikitext : gate 0.03  ->  fineweb precision 0.948 (5.92/layer)  wiki2025 precision 0.943 (6.04/layer)  wikitext precision 0.945 (5.90/layer)
+  target 0.95, calibrated on fineweb  : gate 0.04  ->  fineweb precision 0.987 (4.10/layer)  wiki2025 precision 0.986 (4.15/layer)  wikitext precision 0.988 (4.02/layer)
+  target 0.95, calibrated on wiki2025 : gate 0.04  ->  fineweb precision 0.987 (4.10/layer)  wiki2025 precision 0.986 (4.15/layer)  wikitext precision 0.988 (4.02/layer)
+  target 0.95, calibrated on wikitext : gate 0.04  ->  fineweb precision 0.987 (4.10/layer)  wiki2025 precision 0.986 (4.15/layer)  wikitext precision 0.988 (4.02/layer)
+
+3. Reliability of the score (candidates only, all prompts): share used by the next layer
+  score bin                 fineweb            wiki2025            wikitext
+  [0.00, 0.01)   0.794 (n=     504)   0.759 (n=     543)   0.746 (n=     558)
+  [0.01, 0.02)   0.368 (n=   15350)   0.423 (n=   11846)   0.413 (n=   12079)
+  [0.02, 0.03)   0.591 (n=  249321)   0.580 (n=  248500)   0.582 (n=  245872)
+  [0.03, 0.04)   0.863 (n=  224865)   0.860 (n=  232305)   0.858 (n=  232329)
+  [0.04, 0.05)   0.966 (n=  152402)   0.968 (n=  150764)   0.967 (n=  150402)
+  [0.05, 0.07)   0.994 (n=  174467)   0.994 (n=  168982)   0.994 (n=  169125)
+  [0.07, 0.10)   0.999 (n=  103407)   0.999 (n=  101394)   0.999 (n=  103312)
+  [0.10, 0.15)   1.000 (n=   46439)   1.000 (n=   49664)   1.000 (n=   49956)
+  [0.15, 0.25)   1.000 (n=   13784)   1.000 (n=   15621)   1.000 (n=   15825)
+  [0.25, 1.01)   1.000 (n=    2501)   1.000 (n=    3421)   1.000 (n=    3582)
+
+4. By position in the prompt (all prompts): precision / recall / prefetches per layer
+  gate 0.00 fineweb   pos 0-7: 0.845/0.845/8.00   pos 8-31: 0.851/0.851/8.00   pos 32-998: 0.849/0.849/8.00
+  gate 0.00 wiki2025  pos 0-7: 0.843/0.843/8.00   pos 8-31: 0.853/0.853/8.00   pos 32-998: 0.848/0.848/8.00
+  gate 0.00 wikitext  pos 0-7: 0.848/0.848/8.00   pos 8-31: 0.852/0.852/8.00   pos 32-998: 0.848/0.848/8.00
+  gate 0.03 fineweb   pos 0-7: 0.931/0.666/5.72   pos 8-31: 0.941/0.712/6.05   pos 32-998: 0.950/0.691/5.82
+  gate 0.03 wiki2025  pos 0-7: 0.937/0.658/5.62   pos 8-31: 0.943/0.715/6.06   pos 32-998: 0.948/0.695/5.87
+  gate 0.03 wikitext  pos 0-7: 0.940/0.663/5.64   pos 8-31: 0.943/0.713/6.04   pos 32-998: 0.947/0.697/5.89
+  gate 0.04 fineweb   pos 0-7: 0.980/0.463/3.78   pos 8-31: 0.984/0.516/4.19   pos 32-998: 0.988/0.494/4.00
+  gate 0.04 wiki2025  pos 0-7: 0.985/0.448/3.64   pos 8-31: 0.986/0.512/4.15   pos 32-998: 0.988/0.492/3.98
+  gate 0.04 wikitext  pos 0-7: 0.986/0.451/3.66   pos 8-31: 0.987/0.509/4.12   pos 32-998: 0.988/0.495/4.01
+
+wrote results\analysis\gate_calibration_unseen.json

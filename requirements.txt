@@ -1,0 +1,14 @@
+# Direct dependencies. requirements.lock pins every version that was tested.
+numpy
+pytest
+torch
+transformers
+accelerate
+datasets
+huggingface-hub
+safetensors
+tokenizers
+# Analysis notebook (notebooks/analysis.ipynb); CPU only, not part of the cluster lock file.
+pandas
+matplotlib
+jupyter

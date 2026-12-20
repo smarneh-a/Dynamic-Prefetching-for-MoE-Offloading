@@ -1,0 +1,151 @@
+node: gpu-10-4  job: 11920895_2  CUDA_VISIBLE_DEVICES: 0,1
+venv:    ../venvs/cosc738-offload
+HF_HOME: ../hf_cache
+node state (start) -> results/abstention_11920895/b1_code_shift/node_state_start.txt
+## jobs on this node
+       JOBID       USER         NAME   ST       TIME TRES_PER_NODE
+  11920895_2 user       cosc738-abst    R       0:01 gres:gpu:2
+## GPUs
+index, utilization.gpu [%], memory.used [MiB], pstate
+0, 0 %, 1 MiB, P0
+1, 1 %, 1 MiB, P0
+## GPU processes
+
+=== 15:15:58 python scripts/record_hardware.py --out results/abstention_11920895/b1_code_shift/hardware.json
+wrote results/abstention_11920895/b1_code_shift/hardware.json
+
+=== 15:16:09 python scripts/run_offload.py --mode offload --slots 64 --preload --batch-size 1 --n-prompts 32 --n-tokens 256 --order interleave --domains code --out-dir results/abstention_11920895/b1_code_shift/trace_code --save-trace results/abstention_11920895/b1_code_shift/trace_code_b1_full.npz
+device cuda  Tesla V100-PCIE-32GB  torch 2.6.0+cu124  transformers 4.57.6  code 91e4a76c2518ca60 (git None)
+1 configurations, 0 already done
+engine ready in 79 s; expert 12.00 MiB, 16 layers x 64 experts on host
+routing trace: results/abstention_11920895/b1_code_shift/trace_code_b1_full.npz
+offload_float16_b1_interleave_code_lru_s64_pf0_preload  p50   134.31 ms  p95   137.19 ms  miss 0.000
+
+=== 15:36:51 python scripts/run_offload.py --mode resident --batch-size 1 --n-prompts 8 --n-tokens 128 --order interleave --domains wikitext,code --out-dir results/abstention_11920895/b1_code_shift/reference --save-reference results/abstention_11920895/b1_code_shift/ref.pt --save-trace results/abstention_11920895/b1_code_shift/trace.npz
+device cuda  Tesla V100-PCIE-32GB  torch 2.6.0+cu124  transformers 4.57.6  code 91e4a76c2518ca60 (git None)
+model loaded in 12 s
+resident_float16_b1_interleave_wikitext-code            p50   284.21 ms  p95   358.84 ms
+reference: results/abstention_11920895/b1_code_shift/ref.pt
+routing trace: results/abstention_11920895/b1_code_shift/trace.npz
+our GPU: visible 0; neighbor for the load: visible 1 (visible 1 (GPU1): SYS )
+node state (none) -> results/abstention_11920895/b1_code_shift/node_state_none.txt
+## jobs on this node
+       JOBID       USER         NAME   ST       TIME TRES_PER_NODE
+  11920895_2 user       cosc738-abst    R      31:25 gres:gpu:2
+## GPUs
+index, utilization.gpu [%], memory.used [MiB], pstate
+0, 0 %, 1 MiB, P0
+1, 1 %, 1 MiB, P0
+## GPU processes
+
+=== 15:47:23 python scripts/bench_pcie.py --out results/abstention_11920895/b1_code_shift/none/pcie.json
+expert_fp16  pinned=True   H2D  12.29 GB/s (  1.024 ms)  D2H  13.17 GB/s
+expert_fp16  pinned=False  H2D   5.19 GB/s (  2.423 ms)  D2H   4.21 GB/s
+expert_fp32  pinned=True   H2D  12.31 GB/s (  2.044 ms)  D2H  13.19 GB/s
+expert_fp32  pinned=False  H2D   5.22 GB/s (  4.820 ms)  D2H   4.26 GB/s
+64MiB        pinned=True   H2D  12.32 GB/s (  5.446 ms)  D2H  13.20 GB/s
+64MiB        pinned=False  H2D   5.19 GB/s ( 12.924 ms)  D2H   4.27 GB/s
+256MiB       pinned=True   H2D  12.33 GB/s ( 21.776 ms)  D2H  13.20 GB/s
+256MiB       pinned=False  H2D   5.22 GB/s ( 51.413 ms)  D2H   4.35 GB/s
+1GiB         pinned=True   H2D  12.33 GB/s ( 87.093 ms)  D2H  13.20 GB/s
+1GiB         pinned=False  H2D   5.23 GB/s (205.240 ms)  D2H   4.17 GB/s
+overlap torch.float16  copy 8.20 ms, matmul 13.18 ms, both 13.24 ms -> 0.99
+overlap torch.float32  copy 16.36 ms, matmul 20.97 ms, both 21.06 ms -> 0.99
+wrote results/abstention_11920895/b1_code_shift/none/pcie.json
+
+=== 15:47:46 python scripts/run_offload.py --mode offload --dtype float16 --batch-size 1 --order interleave --n-prompts 8 --n-tokens 128 --domains wikitext,code --reference results/abstention_11920895/b1_code_shift/ref.pt --track-link --out-dir results/abstention_11920895/b1_code_shift/none --slots 16 --prefetch-budget 0,8 --prefetch-min-score 0
+device cuda  Tesla V100-PCIE-32GB  torch 2.6.0+cu124  transformers 4.57.6  code 91e4a76c2518ca60 (git None)
+2 configurations, 0 already done
+engine ready in 16 s; expert 12.00 MiB, 16 layers x 64 experts on host
+offload_float16_b1_interleave_wikitext-code_lru_s16_pf0 p50   136.11 ms  p95   140.98 ms  miss 0.406  exact YES
+offload_float16_b1_interleave_wikitext-code_lru_s16_pf8_k8_g0 p50   144.44 ms  p95   156.86 ms  miss 0.121  pf_acc 0.787  exact YES
+
+=== 15:58:11 python scripts/run_offload.py --mode offload --dtype float16 --batch-size 1 --order interleave --n-prompts 8 --n-tokens 128 --domains wikitext,code --reference results/abstention_11920895/b1_code_shift/ref.pt --track-link --out-dir results/abstention_11920895/b1_code_shift/none --slots 16 --prefetch-budget 8 --prefetch-min-score 0.03 --gate-max 1
+device cuda  Tesla V100-PCIE-32GB  torch 2.6.0+cu124  transformers 4.57.6  code 91e4a76c2518ca60 (git None)
+1 configurations, 0 already done
+engine ready in 16 s; expert 12.00 MiB, 16 layers x 64 experts on host
+offload_float16_b1_interleave_wikitext-code_lru_s16_pf8_k8_g0.03max p50   146.37 ms  p95   150.10 ms  miss 0.184  pf_acc 0.920  exact YES
+
+=== 16:03:50 python scripts/run_offload.py --mode offload --dtype float16 --batch-size 1 --order interleave --n-prompts 8 --n-tokens 128 --domains wikitext,code --reference results/abstention_11920895/b1_code_shift/ref.pt --track-link --out-dir results/abstention_11920895/b1_code_shift/none --slots 16 --prefetch-budget 8 --prefetch-min-score 0.03 --gate-max 1 --transfer-fraction 1 --transfer-demand 1 --cache-guard 0,1
+device cuda  Tesla V100-PCIE-32GB  torch 2.6.0+cu124  transformers 4.57.6  code 91e4a76c2518ca60 (git None)
+2 configurations, 0 already done
+engine ready in 16 s; expert 12.00 MiB, 16 layers x 64 experts on host
+offload_float16_b1_interleave_wikitext-code_lru_s16_pf8_k8_g0.03max_tb1d p50   145.79 ms  p95   149.63 ms  miss 0.185  pf_acc 0.921  exact YES
+offload_float16_b1_interleave_wikitext-code_lru_s16_pf8_k8_g0.03max_tb1d_cg p50   145.90 ms  p95   149.99 ms  miss 0.180  pf_acc 0.921  exact YES
+load running (pid 3685848): --device 1 --duty 1.0
+node state (neighbor) -> results/abstention_11920895/b1_code_shift/node_state_neighbor.txt
+## jobs on this node
+       JOBID       USER         NAME   ST       TIME TRES_PER_NODE
+  11920895_2 user       cosc738-abst    R      58:49 gres:gpu:2
+## GPUs
+index, utilization.gpu [%], memory.used [MiB], pstate
+0, 0 %, 310 MiB, P0
+1, 49 %, 394 MiB, P0
+## GPU processes
+
+=== 16:14:41 python scripts/bench_pcie.py --out results/abstention_11920895/b1_code_shift/neighbor/pcie.json
+expert_fp16  pinned=True   H2D  12.29 GB/s (  1.024 ms)  D2H  13.17 GB/s
+expert_fp16  pinned=False  H2D   5.23 GB/s (  2.408 ms)  D2H   4.96 GB/s
+expert_fp32  pinned=True   H2D  12.31 GB/s (  2.044 ms)  D2H  13.19 GB/s
+expert_fp32  pinned=False  H2D   5.15 GB/s (  4.888 ms)  D2H   5.01 GB/s
+64MiB        pinned=True   H2D  12.32 GB/s (  5.446 ms)  D2H  13.20 GB/s
+64MiB        pinned=False  H2D   5.22 GB/s ( 12.863 ms)  D2H   5.12 GB/s
+256MiB       pinned=True   H2D  12.33 GB/s ( 21.776 ms)  D2H  13.20 GB/s
+256MiB       pinned=False  H2D   5.25 GB/s ( 51.149 ms)  D2H   5.15 GB/s
+1GiB         pinned=True   H2D  12.33 GB/s ( 87.110 ms)  D2H  13.20 GB/s
+1GiB         pinned=False  H2D   5.25 GB/s (204.585 ms)  D2H   5.16 GB/s
+overlap torch.float16  copy 8.19 ms, matmul 13.35 ms, both 13.45 ms -> 0.99
+overlap torch.float32  copy 16.36 ms, matmul 21.17 ms, both 21.28 ms -> 0.99
+wrote results/abstention_11920895/b1_code_shift/neighbor/pcie.json
+
+=== 16:15:01 python scripts/run_offload.py --mode offload --dtype float16 --batch-size 1 --order interleave --n-prompts 8 --n-tokens 128 --domains wikitext,code --reference results/abstention_11920895/b1_code_shift/ref.pt --track-link --out-dir results/abstention_11920895/b1_code_shift/neighbor --slots 16 --prefetch-budget 0,8 --prefetch-min-score 0
+device cuda  Tesla V100-PCIE-32GB  torch 2.6.0+cu124  transformers 4.57.6  code 91e4a76c2518ca60 (git None)
+2 configurations, 0 already done
+engine ready in 161 s; expert 12.00 MiB, 16 layers x 64 experts on host
+offload_float16_b1_interleave_wikitext-code_lru_s16_pf0 p50   139.30 ms  p95   143.49 ms  miss 0.406  exact YES
+offload_float16_b1_interleave_wikitext-code_lru_s16_pf8_k8_g0 p50   147.97 ms  p95   152.08 ms  miss 0.121  pf_acc 0.787  exact YES
+
+=== 16:28:14 python scripts/run_offload.py --mode offload --dtype float16 --batch-size 1 --order interleave --n-prompts 8 --n-tokens 128 --domains wikitext,code --reference results/abstention_11920895/b1_code_shift/ref.pt --track-link --out-dir results/abstention_11920895/b1_code_shift/neighbor --slots 16 --prefetch-budget 8 --prefetch-min-score 0.03 --gate-max 1
+device cuda  Tesla V100-PCIE-32GB  torch 2.6.0+cu124  transformers 4.57.6  code 91e4a76c2518ca60 (git None)
+1 configurations, 0 already done
+engine ready in 162 s; expert 12.00 MiB, 16 layers x 64 experts on host
+offload_float16_b1_interleave_wikitext-code_lru_s16_pf8_k8_g0.03max p50   143.35 ms  p95   147.31 ms  miss 0.184  pf_acc 0.920  exact YES
+
+=== 16:36:20 python scripts/run_offload.py --mode offload --dtype float16 --batch-size 1 --order interleave --n-prompts 8 --n-tokens 128 --domains wikitext,code --reference results/abstention_11920895/b1_code_shift/ref.pt --track-link --out-dir results/abstention_11920895/b1_code_shift/neighbor --slots 16 --prefetch-budget 8 --prefetch-min-score 0.03 --gate-max 1 --transfer-fraction 1 --transfer-demand 1 --cache-guard 0,1
+device cuda  Tesla V100-PCIE-32GB  torch 2.6.0+cu124  transformers 4.57.6  code 91e4a76c2518ca60 (git None)
+2 configurations, 0 already done
+engine ready in 162 s; expert 12.00 MiB, 16 layers x 64 experts on host
+offload_float16_b1_interleave_wikitext-code_lru_s16_pf8_k8_g0.03max_tb1d p50   145.14 ms  p95   149.27 ms  miss 0.185  pf_acc 0.921  exact YES
+offload_float16_b1_interleave_wikitext-code_lru_s16_pf8_k8_g0.03max_tb1d_cg p50   145.64 ms  p95   149.34 ms  miss 0.180  pf_acc 0.921  exact YES
+node state (end) -> results/abstention_11920895/b1_code_shift/node_state_end.txt
+## jobs on this node
+       JOBID       USER         NAME   ST       TIME TRES_PER_NODE
+  11920895_2 user       cosc738-abst    R    1:33:50 gres:gpu:2
+## GPUs
+index, utilization.gpu [%], memory.used [MiB], pstate
+0, 0 %, 1 MiB, P0
+1, 1 %, 1 MiB, P0
+## GPU processes
+
+=== summary
+--- none
+run                                                        exact   miss pf_acc   p50 ms   p95 ms cacheGB peakGB
+offload_float16_b1_interleave_wikitext-code_lru_s16_pf0      YES  0.406      -   136.11   140.98    3.00    3.9
+offload_float16_b1_interleave_wikitext-code_lru_s16_pf8_k8_g0.03max   YES  0.184  0.920   146.37   150.10    3.00    3.9
+offload_float16_b1_interleave_wikitext-code_lru_s16_pf8_k8_g0.03max_tb1d   YES  0.185  0.921   145.79   149.63    3.00    3.9
+offload_float16_b1_interleave_wikitext-code_lru_s16_pf8_k8_g0.03max_tb1d_cg   YES  0.180  0.921   145.90   149.99    3.00    3.9
+offload_float16_b1_interleave_wikitext-code_lru_s16_pf8_k8_g0   YES  0.121  0.787   144.44   156.86    3.00    3.9
+
+5 runs; exact-match failures: 0
+wrote results/abstention_11920895/b1_code_shift/none/summary.csv
+--- neighbor
+run                                                        exact   miss pf_acc   p50 ms   p95 ms cacheGB peakGB
+offload_float16_b1_interleave_wikitext-code_lru_s16_pf0      YES  0.406      -   139.30   143.49    3.00    3.9
+offload_float16_b1_interleave_wikitext-code_lru_s16_pf8_k8_g0.03max   YES  0.184  0.920   143.35   147.31    3.00    3.9
+offload_float16_b1_interleave_wikitext-code_lru_s16_pf8_k8_g0.03max_tb1d   YES  0.185  0.921   145.14   149.27    3.00    3.9
+offload_float16_b1_interleave_wikitext-code_lru_s16_pf8_k8_g0.03max_tb1d_cg   YES  0.180  0.921   145.64   149.34    3.00    3.9
+offload_float16_b1_interleave_wikitext-code_lru_s16_pf8_k8_g0   YES  0.121  0.787   147.97   152.08    3.00    3.9
+
+5 runs; exact-match failures: 0
+wrote results/abstention_11920895/b1_code_shift/neighbor/summary.csv
+failed steps: 0
