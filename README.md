@@ -215,3 +215,8 @@ names in the scripts are those of our cluster. Submit from the repository root.
       year   = {2026},
       note   = {COSC 738 course project, Khalifa University}
     }
+
+## License
+
+The code is released under the [MIT License](LICENSE). The Wikipedia text in `data/prompts/` is not
+covered by it and stays under CC BY-SA 4.0 (see [data/README.md](data/README.md)).
