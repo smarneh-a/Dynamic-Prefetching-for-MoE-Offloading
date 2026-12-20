@@ -1,8 +1,6 @@
-# When Not to Prefetch: Budgeted Expert Prefetching for MoE Offloading
+# When Not to Prefetch: Dynamic Prefetching for MoE Offloading
 
-**Ala' Alsamarneh, Ibrahim (Abe) M. Elfadel**<br>
-Department of Computer and Information Engineering, Khalifa University, Abu Dhabi, UAE<br>
-COSC 738, Fall 2026, Project 03 (expert prefetching across CPU and GPU memory)
+
 
 Offloading the experts of a Mixture-of-Experts (MoE) model to host memory lets one GPU run a model
 larger than its memory. Prefetching the next layer's experts can hide the copy latency, but it also
@@ -207,14 +205,7 @@ names in the scripts are those of our cluster. Submit from the repository root.
 - The cache counters are deterministic. Latency is less firm: without traffic, identical runs at batch 1
   differ by up to 26 ms in p95.
 
-## Citation
 
-    @misc{alsamarneh2026prefetch,
-      title  = {When Not to Prefetch: Budgeted Expert Prefetching for {MoE} Offloading},
-      author = {Alsamarneh, Ala' and Elfadel, Ibrahim (Abe) M.},
-      year   = {2026},
-      note   = {COSC 738 course project, Khalifa University}
-    }
 
 ## License
 
